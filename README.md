@@ -4,22 +4,9 @@ Ad-free Teamfight Tactics overlay for Windows. It shows live meta comps, marks w
 
 ![Overlay in a live TFT match: comp panel, Buy marks, and player list](docs/screenshots/overview.jpg)
 
-## Download for Windows
+## Install from source
 
-You need **Windows 10 or 11**.
-
-1. Download **[TFT-Overlay-Setup.exe](https://github.com/standmitriev/oss-tft-overlay/releases/latest/download/TFT-Overlay-Setup.exe)** from the [latest release](https://github.com/standmitriev/oss-tft-overlay/releases/latest) and run the installer.
-2. Prefer a folder without installing? Use **[TFT-Overlay-Portable.zip](https://github.com/standmitriev/oss-tft-overlay/releases/latest/download/TFT-Overlay-Portable.zip)** instead: unzip anywhere and run `TFT Overlay.exe`.
-
-Windows may show a SmartScreen warning because the app is not code-signed. Choose **More info**, then **Run anyway**.
-
-Start the overlay before or during a match. It finds the TFT window on its own and docks its panels into empty corners of the game screen. When TFT is not running, the overlay sits on your second monitor (or the right edge of your main one).
-
-Project page: [tft.stanislavos.com](https://tft.stanislavos.com)
-
-## Development setup
-
-Clone the repo and run from source with [Node.js](https://nodejs.org/) 18+:
+You need **Windows 10 or 11** and [Node.js](https://nodejs.org/) 18+. Clone the repo and run it from source:
 
 ```bash
 git clone https://github.com/standmitriev/oss-tft-overlay.git
@@ -27,6 +14,12 @@ cd oss-tft-overlay
 npm install
 npm start
 ```
+
+Start the overlay before or during a match. It finds the TFT window on its own and docks its panels into empty corners of the game screen. When TFT is not running, the overlay sits on your second monitor (or the right edge of your main one).
+
+Project page: [tft.stanislavos.com](https://tft.stanislavos.com)
+
+## Development setup
 
 `npm start` is the same as `npx electron .`. Meta cache files are written under `data/` in the repo.
 
