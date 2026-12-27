@@ -433,6 +433,7 @@ function createWindow() {
     skipTaskbar: false,
     resizable: true,
     hasShadow: false,
+    show: false,
     backgroundColor: "#00000000",
     focusable: true,
     webPreferences: {
