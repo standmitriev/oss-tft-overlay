@@ -12,6 +12,8 @@ const REREAD_MS = 400;
 const PARTIAL_WAIT_MS = 600;
 // Cards hidden to look at the board come back with the same offer.
 const OFFER_TTL_MS = 60000;
+// The slow scan's OCR is only trusted when the probe has not seen cards for this long.
+const FALLBACK_QUIET_MS = 5000;
 
 function choicesKey(list) {
   return (list || []).map((item) => `${item.apiName}@${item.badge.x},${item.badge.y}`).join("|");
@@ -31,6 +33,7 @@ class AugmentWatch {
     this.timer = null;
     this.visible = false;
     this.choices = [];
+    this.fallbackChoices = [];
     this.seenAt = 0;
     this.shownAt = 0;
     this.readAt = 0;
@@ -49,6 +52,7 @@ class AugmentWatch {
     clearTimeout(this.timer);
     this.timer = null;
     this.visible = false;
+    this.fallbackChoices = [];
     this.emit();
   }
 
@@ -87,6 +91,7 @@ class AugmentWatch {
       this.shownAt = now;
     }
     this.seenAt = now;
+    this.fallbackChoices = [];
     this.emit();
     if (this.choices.length >= 3 && now - this.readAt < REREAD_MS) return;
     this.readAt = now;
@@ -95,7 +100,18 @@ class AugmentWatch {
     this.emit();
   }
 
+  // Floor for card layouts the probe misses (unusual aspect ratios): the slow
+  // scan's plain OCR read, held until the next scan finds no cards.
+  fallback(read) {
+    if (this.now() - this.seenAt < FALLBACK_QUIET_MS) return;
+    this.fallbackChoices = (read || []).length >= 2 ? read : [];
+    this.emit();
+  }
+
   snapshot() {
+    if (!this.visible && this.fallbackChoices.length) {
+      return { visible: false, augments: this.fallbackChoices, offer: this.fallbackChoices };
+    }
     const ready =
       this.choices.length >= 3 ||
       (this.choices.length >= 2 && this.now() - this.shownAt >= PARTIAL_WAIT_MS);

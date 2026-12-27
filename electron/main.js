@@ -388,6 +388,7 @@ async function tickLive() {
   try {
     const cached = loadCached();
     liveScan = await scanLive(scanWorker, lastTft.physical, cached.catalog, cached.meta, null);
+    augmentWatch.fallback(liveScan.augments);
     sendState({}, { search: false });
   } finally {
     liveBusy = false;

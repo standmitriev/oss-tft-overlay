@@ -305,19 +305,22 @@ function augmentOcrScale(tftBounds) {
   return tftBounds.height >= 1300 ? 1 : 1.5;
 }
 
-// The cards are laid out from the screen centre in units of window height.
+// The cards are laid out from the screen centre, scaled to the largest 16:9 box
+// that fits the window (window height on 16:9 and wider screens).
 const CARD_SPACING = 0.3986;
 
 // A patch of each card's dark body under its title, as flat [x, y, w, h, ...].
 function augmentProbeRects(tftBounds) {
+  const unit = Math.min(tftBounds.height, (tftBounds.width * 9) / 16);
+  const cy = tftBounds.y + tftBounds.height / 2;
   const rects = [];
   for (const k of [-1, 0, 1]) {
-    const cx = tftBounds.x + tftBounds.width / 2 + k * CARD_SPACING * tftBounds.height;
+    const cx = tftBounds.x + tftBounds.width / 2 + k * CARD_SPACING * unit;
     rects.push(
-      Math.round(cx - 0.06 * tftBounds.height),
-      Math.round(tftBounds.y + 0.56 * tftBounds.height),
-      Math.round(0.12 * tftBounds.height),
-      Math.round(0.1 * tftBounds.height)
+      Math.round(cx - 0.06 * unit),
+      Math.round(cy + 0.06 * unit),
+      Math.round(0.12 * unit),
+      Math.round(0.1 * unit)
     );
   }
   return rects;
@@ -355,7 +358,7 @@ async function readAugments(worker, tftBounds, catalog) {
 
 async function scanLive(worker, tftBounds, catalog, meta, pinnedId) {
   if (!tftBounds || tftBounds.width < 800) {
-    return { shop: [], lobby: [], buys: [], scannedAt: null, error: "TFT window not found" };
+    return { shop: [], lobby: [], augments: [], buys: [], scannedAt: null, error: "TFT window not found" };
   }
   const lobbyBounds = {
     x: Math.round(tftBounds.x + tftBounds.width * 0.82),
@@ -369,13 +372,16 @@ async function scanLive(worker, tftBounds, catalog, meta, pinnedId) {
     width: Math.round(tftBounds.width * 0.58),
     height: Math.round(tftBounds.height * 0.13),
   };
-  const region = (bounds) => ({ x: bounds.x, y: bounds.y, w: bounds.width, h: bounds.height, scale: 2 });
+  const region = (bounds, scale = 2) => ({ x: bounds.x, y: bounds.y, w: bounds.width, h: bounds.height, scale });
+  const augmentBounds = augmentRegion(tftBounds);
+  const augmentScale = augmentOcrScale(tftBounds);
   try {
-    const [lobbyOcr, shopOcr] = await worker.request(
+    const [lobbyOcr, shopOcr, augmentOcr] = await worker.request(
       "ocr",
-      { regions: [region(lobbyBounds), region(shopBounds)] },
+      { regions: [region(lobbyBounds), region(shopBounds), region(augmentBounds, augmentScale)] },
       8000
     );
+    const augments = augmentChoicesFromOcr(augmentOcr || {}, catalog, augmentBounds, augmentScale);
     const lobbyText = String(lobbyOcr.text || "");
     const shopText = String(shopOcr.text || "");
     const unitNames = (catalog?.shopUnits || []).map((unit) => unit.name);
@@ -392,6 +398,7 @@ async function scanLive(worker, tftBounds, catalog, meta, pinnedId) {
       shop,
       shopNames: shop.map((slot) => slot.name),
       lobby,
+      augments,
       buys: [],
       lobbyText: lobbyText.trim(),
       shopText: shopText.trim(),
@@ -402,6 +409,7 @@ async function scanLive(worker, tftBounds, catalog, meta, pinnedId) {
     return {
       shop: [],
       lobby: [],
+      augments: [],
       buys: [],
       scannedAt: new Date().toISOString(),
       error: String(err.message || err),

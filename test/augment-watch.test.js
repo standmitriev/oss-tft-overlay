@@ -27,6 +27,40 @@ test("probe rects sit on the three card bodies", () => {
   assert.deepEqual(centres.map((x) => Math.round(x / 10)), [71, 128, 185]);
 });
 
+test("probe rects stay inside a portrait window", () => {
+  const portrait = { x: 0, y: 0, width: 1440, height: 2560 };
+  const rects = augmentProbeRects(portrait);
+  for (let i = 0; i < rects.length; i += 4) {
+    assert.ok(rects[i] >= 0 && rects[i] + rects[i + 2] <= portrait.width);
+    assert.ok(rects[i + 1] >= 0 && rects[i + 1] + rects[i + 3] <= portrait.height);
+  }
+});
+
+test("the slow scan shows cards the probe cannot see, and never overrides a working probe", async () => {
+  const screen = { cards: false, ocr: titles };
+  let clock = 100000;
+  const watch = new AugmentWatch({
+    worker: fakeWorker(screen),
+    getBounds: () => BOUNDS,
+    getCatalog: () => catalog,
+    onChange: () => {},
+    now: () => clock,
+  });
+  const read = [choice("A", 600), choice("B", 1180), choice("C", 1760)];
+  watch.fallback(read);
+  assert.equal(watch.snapshot().augments.length, 3);
+  watch.fallback([]);
+  assert.equal(watch.snapshot().augments.length, 0);
+
+  screen.cards = true;
+  await watch.tick();
+  screen.cards = false;
+  clock += 200;
+  await watch.tick();
+  watch.fallback(read);
+  assert.equal(watch.snapshot().augments.length, 0);
+});
+
 test("a reroll replaces only the card in its column", () => {
   const current = [choice("a", 600), choice("b", 1180), choice("c", 1760)];
   const merged = mergeAugmentChoices(current, [choice("d", 1765)], 300);
