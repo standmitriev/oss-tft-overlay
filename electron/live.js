@@ -191,6 +191,121 @@ function lobbyFromOcr(result, origin, scale) {
   return nextOdds(players);
 }
 
+function augmentKey(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[’`]/g, "'")
+    .replace(/[^a-z0-9' ]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => (/^[il1|]{2,3}$/.test(token) ? "i".repeat(token.length) : token))
+    .join(" ")
+    .replace(/'/g, "");
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const up = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = up;
+    }
+  }
+  return prev[b.length];
+}
+
+function augmentIndex(catalog) {
+  const index = new Map();
+  for (const augment of Object.values(catalog?.augments || {})) {
+    if (!augment?.name) continue;
+    const key = augmentKey(augment.name);
+    if (key.length < 4) continue;
+    if (!index.has(key)) index.set(key, []);
+    index.get(key).push(augment);
+  }
+  return index;
+}
+
+function pickVariant(candidates, rawText) {
+  if (candidates.length === 1) return candidates[0];
+  const plus = (String(rawText).match(/\+/g) || []).length;
+  return (
+    candidates.find((augment) => (augment.name.match(/\+/g) || []).length === plus) ||
+    candidates.find((augment) => !/\+/.test(augment.name)) ||
+    candidates[0]
+  );
+}
+
+function matchAugment(rawText, index) {
+  const key = augmentKey(rawText);
+  if (key.length < 4) return null;
+  if (index.has(key)) return pickVariant(index.get(key), rawText);
+  let best = null;
+  for (const [name, candidates] of index) {
+    if (Math.abs(name.length - key.length) > 3) continue;
+    const distance = editDistance(name, key);
+    const limit = Math.max(1, Math.floor(name.length * 0.15));
+    if (distance <= limit && (!best || distance < best.distance)) best = { distance, candidates };
+  }
+  return best ? pickVariant(best.candidates, rawText) : null;
+}
+
+// Card titles sit on one baseline, so OCR can merge them into one line.
+// Split each line wherever the gap between words is much wider than a space.
+function wordGroups(result) {
+  const groups = [];
+  for (const line of asArray(result.lines)) {
+    const words = asArray(line.words)
+      .filter((word) => String(word.text || "").trim())
+      .sort((a, b) => Number(a.x) - Number(b.x));
+    let current = [];
+    for (const word of words) {
+      const prev = current[current.length - 1];
+      const gap = prev ? Number(word.x) - (Number(prev.x) + Number(prev.w)) : 0;
+      const height = Math.max(Number(word.h) || 0, Number(prev?.h) || 0, 8);
+      if (prev && gap > height * 2.5) {
+        groups.push(current);
+        current = [];
+      }
+      current.push(word);
+    }
+    if (current.length) groups.push(current);
+  }
+  return groups;
+}
+
+function augmentChoicesFromOcr(result, catalog, origin, scale) {
+  const index = augmentIndex(catalog);
+  const found = [];
+  for (const words of wordGroups(result)) {
+    const text = words.map((word) => String(word.text || "").trim()).join(" ");
+    const augment = matchAugment(text, index);
+    if (!augment) continue;
+    const left = Math.min(...words.map((word) => Number(word.x)));
+    const top = Math.min(...words.map((word) => Number(word.y)));
+    const right = Math.max(...words.map((word) => Number(word.x) + Number(word.w)));
+    const bottom = Math.max(...words.map((word) => Number(word.y) + Number(word.h)));
+    const box = screenBox({ x: left, y: top, w: right - left, h: bottom - top }, origin, scale);
+    if (found.some((item) => item.apiName === augment.apiName)) continue;
+    found.push({
+      apiName: augment.apiName,
+      name: augment.name,
+      box,
+      badge: { x: Math.round(box.x + box.w / 2), y: Math.max(origin.y, box.y - 52) },
+    });
+  }
+  found.sort((a, b) => a.box.x - b.box.x);
+  const columns = found.filter(
+    (item, i) => i === 0 || item.box.x - found[i - 1].box.x > origin.width * 0.12
+  );
+  return columns.length >= 2 ? columns.slice(0, 4) : [];
+}
+
 function shopAdvice(shopNames, catalog, meta, pinnedId) {
   const units = catalog?.shopUnits || [];
   const byName = new Map(units.map((unit) => [unit.name.toLowerCase(), unit]));
@@ -221,9 +336,19 @@ function shopAdvice(shopNames, catalog, meta, pinnedId) {
   });
 }
 
+// Band across the augment choice cards that holds their titles.
+function augmentRegion(tftBounds) {
+  return {
+    x: Math.round(tftBounds.x + tftBounds.width * 0.15),
+    y: Math.round(tftBounds.y + tftBounds.height * 0.42),
+    width: Math.round(tftBounds.width * 0.7),
+    height: Math.round(tftBounds.height * 0.16),
+  };
+}
+
 async function scanLive(tftBounds, catalog, meta, pinnedId) {
   if (!tftBounds || tftBounds.width < 800) {
-    return { shop: [], lobby: [], buys: [], scannedAt: null, error: "TFT window not found" };
+    return { shop: [], lobby: [], augments: [], buys: [], scannedAt: null, error: "TFT window not found" };
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tft-live-"));
   const lobbyFile = path.join(dir, "lobby.png");
@@ -240,10 +365,18 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
     width: Math.round(tftBounds.width * 0.58),
     height: Math.round(tftBounds.height * 0.13),
   };
+  const augmentFile = path.join(dir, "augments.png");
+  const augmentBounds = augmentRegion(tftBounds);
   try {
     await captureRegion(lobbyBounds, lobbyFile);
     await captureRegion(shopBounds, shopFile);
-    const [lobbyOcr, shopOcr] = await Promise.all([ocrJson(lobbyFile), ocrJson(shopFile)]);
+    await captureRegion(augmentBounds, augmentFile);
+    const [lobbyOcr, shopOcr, augmentOcr] = await Promise.all([
+      ocrJson(lobbyFile),
+      ocrJson(shopFile),
+      ocrJson(augmentFile).catch(() => ({})),
+    ]);
+    const augments = augmentChoicesFromOcr(augmentOcr, catalog, augmentBounds, 2);
     const lobbyText = String(lobbyOcr.text || "");
     const shopText = String(shopOcr.text || "");
     const unitNames = (catalog?.shopUnits || []).map((unit) => unit.name);
@@ -260,6 +393,7 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
       shop,
       shopNames: shop.map((slot) => slot.name),
       lobby,
+      augments,
       buys: [],
       lobbyText: lobbyText.trim(),
       shopText: shopText.trim(),
@@ -270,6 +404,7 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
     return {
       shop: [],
       lobby: [],
+      augments: [],
       buys: [],
       scannedAt: new Date().toISOString(),
       error: String(err.message || err),
@@ -279,4 +414,4 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
   }
 }
 
-module.exports = { scanLive };
+module.exports = { scanLive, augmentChoicesFromOcr, augmentRegion };

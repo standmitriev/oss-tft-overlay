@@ -40,6 +40,19 @@ function render(state) {
       `<div class="badge buy" style="left:${slot.badgeLocal.x}px;top:${slot.badgeLocal.y}px">Buy</div>`
     );
   }
+  const offered = (state.live?.augments || []).filter((choice) => choice.badgeLocal);
+  if (offered.length >= 2) {
+    const ranked = rankOfferedAugments(offered, comp, state.catalog);
+    ranked.forEach((choice, index) => {
+      const best = index === 0;
+      const why = choice.reasons.slice(0, 2).join(", ");
+      const tier = choice.tier ? (best ? choice.tier : `${choice.tier} tier`) : best ? "" : "Unrated";
+      const label = [best ? "Take" : "", tier, why].filter(Boolean).join(" · ");
+      bits.push(
+        `<div class="badge aug ${best ? "best" : ""}" style="left:${choice.badgeLocal.x}px;top:${choice.badgeLocal.y}px">${label}</div>`
+      );
+    });
+  }
   for (const player of state.live?.lobby || []) {
     if (!player.badgeLocal || player.hp == null) continue;
     bits.push(

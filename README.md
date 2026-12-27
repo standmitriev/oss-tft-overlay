@@ -1,8 +1,8 @@
 # oss-tft-overlay
 
-Ad-free Teamfight Tactics overlay for Windows. It shows live meta comps, marks which shop units to buy for the comp you picked, and shows that comp's items, augments, and positioning. No Overwolf, no ads, and no game memory reading.
+Ad-free Teamfight Tactics overlay for Windows. It shows live meta comps, marks which shop units to buy for the comp you picked, recommends which offered augment to take, and shows that comp's items, augments, and positioning. No Overwolf, no ads, and no game memory reading.
 
-![Overlay in a live TFT match](docs/screenshots/in-game-overview.jpg)
+![Overlay in a live TFT match: comp panel, Buy marks, and player list](docs/screenshots/overview.jpg)
 
 ## Install
 
@@ -51,15 +51,31 @@ The **Comps** panel in the top-left corner lists the current meta comps. Press *
 
 Press **Change** to go back to the list and pick another comp.
 
-![Selected comp with items and augments](docs/screenshots/comp-dock-closeup.jpg)
+![Selected comp with items and augments](docs/screenshots/comp-dock.jpg)
 
 ### Shop Buy marks
 
 Once a comp is selected, the overlay reads your shop and puts a green **Buy** mark on shop units that belong to that comp. The marks follow whichever comp you have selected.
 
-![Buy mark on a shop unit](docs/screenshots/shop-buy-closeup.jpg)
+![Buy marks on shop units](docs/screenshots/shop-buy.jpg)
 
 The player list also shows next-opponent percentages. These are an even split of the living opponents the overlay can read, not weighted odds.
+
+### Augment recommendation
+
+When the augment choice screen opens, the overlay reads the names of the offered augments and marks the one to take for your selected comp:
+
+- a green **Take** mark above the best card, with its tier and the reason it fits (for example the carry item it builds)
+- a smaller tier mark above each other card
+- a **Take** line in the Comps panel naming the same augment
+
+The marks are click-through, so you still click the card in the game yourself. Rerolling an augment updates the marks on the next scan, every few seconds. Without a selected comp, the overlay ranks the offered augments by meta tier alone.
+
+![Take mark on the augment choice screen](docs/screenshots/augment-pick.jpg)
+
+![Take line in the Comps panel](docs/screenshots/augment-pick-panel.jpg)
+
+Each offered augment gets a score from its MetaTFT tier (S, A, B, C, D), plus points when its name or description mentions the comp's carries, traits, units, recommended items, or those items' components.
 
 ### Search and Expand
 
@@ -72,7 +88,9 @@ Press **Search** or **Expand** in the Comps panel to open the large Search comps
 
 Type in the search box to filter by comp name, champion, trait, or item. Mobalytics and TFT Academy comp names work, and so do short forms such as `jx` for Jax (for example `bodyguard jx`). Press **Select** to make a comp your pick, then **Close** or `Esc` to give control back to the game.
 
-![Search comps window during a match](docs/screenshots/search-comps.jpg)
+![Search comps window](docs/screenshots/search-comps.jpg)
+
+![Search comps window over a live match](docs/screenshots/search-comps-in-game.jpg)
 
 ### Copy a Team Planner code
 
@@ -82,7 +100,7 @@ Press **Copy** (or **Copy code** in the Search window) to copy the comp as a TFT
 
 Press **Fade** to make the overlay see-through so the board shows behind it. The button then reads **Solid**; press it again to switch back. The setting is also in the tray menu and is remembered between launches.
 
-![See-through mode](docs/screenshots/see-through.jpg)
+![Solid and see-through Comps panel side by side](docs/screenshots/see-through.jpg)
 
 ## Meta data
 
@@ -96,8 +114,4 @@ The overlay pulls live comp stats on its own, so there is nothing to update by h
 
 ## How it reads the game
 
-The overlay finds the TFT window, takes screenshots of the shop and player list areas, and reads them with the built-in Windows OCR engine. It does not read game memory, inject into TFT, or click or buy anything for you. It only shows public stats and reference info.
-
-## More screenshots
-
-![Shop Buy mark in a full match screenshot](docs/screenshots/shop-buy-mark.jpg)
+The overlay finds the TFT window, takes screenshots of the shop, player list, and augment card areas, and reads them with the built-in Windows OCR engine. It does not read game memory, inject into TFT, or click, buy, or pick anything for you. Its marks never take focus or mouse clicks from the game. It only shows public stats and reference info.

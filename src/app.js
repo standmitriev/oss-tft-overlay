@@ -369,21 +369,22 @@ async function copyTeamCode(comp, button) {
 }
 
 function augmentScore(augment, comp) {
-  const tiers = state.catalog?.augmentTiers || {};
-  const tierScore = { S: 40, A: 28, B: 16, C: 6, D: 1 }[tiers[augment.apiName]] || 0;
-  if (!comp) return tierScore;
-  const text = `${augment.name || ""} ${augment.desc || ""}`.toLowerCase();
-  let fit = 0;
-  for (const trait of comp.traits || []) {
-    if (trait.name && text.includes(trait.name.toLowerCase())) fit += 14;
-  }
-  for (const carry of comp.carries || []) {
-    if (carry && text.includes(String(carry).toLowerCase())) fit += 18;
-  }
-  for (const unit of comp.units || []) {
-    if (unit.name && text.includes(unit.name.toLowerCase())) fit += 8;
-  }
-  return tierScore + fit;
+  return augmentFit(augment, comp, state.catalog).score;
+}
+
+function augmentPickHtml() {
+  const offered = state.live?.augments || [];
+  if (offered.length < 2) return "";
+  const ranked = rankOfferedAugments(offered, activeComp(), state.catalog);
+  const best = ranked[0];
+  const why = best.reasons.length ? ` · ${best.reasons.slice(0, 2).join(", ")}` : "";
+  return `
+    <div class="aug-pick">
+      <span class="aug-pick-label">Take</span>
+      ${best.tier ? `<span class="tier ${best.tier}">${best.tier}</span>` : ""}
+      <span class="grow aug-pick-name">${best.name}<span class="muted">${why}</span></span>
+    </div>
+  `;
 }
 
 function recommendedAugments(comp, limit = 6) {
@@ -404,6 +405,7 @@ function recommendationHtml() {
   if (state.docked) {
     if (!selected) {
       return `
+        ${augmentPickHtml()}
         <div class="card">
           <strong>${ownedCount ? "Best comps for your units" : "Select a comp"}</strong>
           <div class="muted">Select a comp to see its board, items, and augments.</div>
@@ -419,6 +421,7 @@ function recommendationHtml() {
           <button data-copy-comp="${selected.id}">Copy</button>
           <button id="clearPick">Change</button>
         </div>
+        ${augmentPickHtml()}
         <div class="units" style="margin-top:6px">
           ${(selected.units || [])
             .map(
@@ -889,7 +892,7 @@ function renderAugments() {
   view.innerHTML = `
     <div class="card">
       <strong>${comp ? `Augments for ${comp.name}` : "Meta augment tiers"}</strong>
-      <div class="muted">Static recommendations from the tier list and the selected comp. The overlay does not read the augments offered in game.</div>
+      <div class="muted">Ranked by tier and fit with the selected comp. On the augment choice screen, the overlay marks which offered augment to take.</div>
     </div>
     ${augments
       .map((augment) => {

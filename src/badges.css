@@ -25,6 +25,23 @@ html, body {
   border: 1px solid rgba(125, 206, 160, 0.9);
 }
 
+.badge.aug {
+  transform: translateX(-50%);
+  background: rgba(16, 28, 48, 0.9);
+  color: #f3efe4;
+  border: 1px solid rgba(232, 196, 106, 0.55);
+  font-size: 17px;
+  padding: 5px 12px;
+}
+
+.badge.aug.best {
+  background: rgba(18, 92, 52, 0.95);
+  color: #d9ffe8;
+  border: 2px solid rgba(125, 206, 160, 0.95);
+  font-size: 22px;
+  padding: 7px 16px;
+}
+
 .badge.next {
   background: rgba(16, 28, 48, 0.9);
   color: #f0c14b;

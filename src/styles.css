@@ -372,6 +372,21 @@ body.dock-selected .dock-items span {
   white-space: nowrap;
 }
 
+.aug-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0 2px;
+  padding: 3px 6px;
+  border: 1px solid rgba(125, 206, 160, 0.7);
+  border-radius: 8px;
+  background: rgba(18, 92, 52, 0.35);
+  font-size: 11px;
+}
+.aug-pick-label { color: #d9ffe8; font-weight: 700; }
+.aug-pick .tier { min-width: 16px; padding: 0 4px; font-size: 10px; }
+.aug-pick-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 .team-code {
   margin-top: 6px;
   font-family: Consolas, "Segoe UI", monospace;

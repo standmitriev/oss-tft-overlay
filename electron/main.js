@@ -127,6 +127,10 @@ function liveWithBadges() {
       ...player,
       badgeLocal: localBadge(player.badge),
     })),
+    augments: (liveScan.augments || []).map((choice) => ({
+      ...choice,
+      badgeLocal: localBadge(choice.badge),
+    })),
   };
 }
 
