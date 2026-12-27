@@ -1,49 +1,3 @@
-const { execFile } = require("child_process");
-const fs = require("fs");
-const os = require("os");
-const path = require("path");
-
-const { ocrScriptPath } = require("./paths");
-
-function run(command, args) {
-  return new Promise((resolve, reject) => {
-    execFile(command, args, { windowsHide: true, timeout: 8000 }, (err, stdout) => {
-      if (err) reject(err);
-      else resolve(String(stdout || ""));
-    });
-  });
-}
-
-function captureRegion(bounds, file) {
-  const script = `
-Add-Type -AssemblyName System.Drawing
-$src = New-Object System.Drawing.Bitmap ${bounds.width}, ${bounds.height}
-$g = [System.Drawing.Graphics]::FromImage($src)
-$g.CopyFromScreen(${bounds.x}, ${bounds.y}, 0, 0, (New-Object System.Drawing.Size ${bounds.width}, ${bounds.height}))
-$g.Dispose()
-$scale = 2
-$bmp = New-Object System.Drawing.Bitmap ($src.Width * $scale), ($src.Height * $scale)
-$g2 = [System.Drawing.Graphics]::FromImage($bmp)
-$g2.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-$g2.DrawImage($src, 0, 0, $bmp.Width, $bmp.Height)
-$g2.Dispose()
-$src.Dispose()
-$bmp.Save('${file.replace(/\\/g, "\\\\")}', [System.Drawing.Imaging.ImageFormat]::Png)
-$bmp.Dispose()
-`;
-  return run("powershell.exe", ["-NoProfile", "-Command", script]);
-}
-
-function ocrFile(file) {
-  return run("powershell.exe", ["-NoProfile", "-File", ocrScriptPath(), "-Path", file]);
-}
-
-function ocrJson(file) {
-  return run("powershell.exe", ["-NoProfile", "-File", ocrScriptPath(), "-Path", file, "-Json"]).then((text) =>
-    JSON.parse(String(text || "{}").replace(/^\uFEFF/, "").replace(/[\u0000-\u001F]+/g, " "))
-  );
-}
-
 function asArray(value) {
   if (!value) return [];
   return Array.isArray(value) ? value : [value];
@@ -346,13 +300,63 @@ function augmentRegion(tftBounds) {
   };
 }
 
-async function scanLive(tftBounds, catalog, meta, pinnedId) {
-  if (!tftBounds || tftBounds.width < 800) {
-    return { shop: [], lobby: [], augments: [], buys: [], scannedAt: null, error: "TFT window not found" };
+// Titles are large enough at 1440p to read unscaled, which is ~5x faster than 2x.
+function augmentOcrScale(tftBounds) {
+  return tftBounds.height >= 1300 ? 1 : 1.5;
+}
+
+// The cards are laid out from the screen centre in units of window height.
+const CARD_SPACING = 0.3986;
+
+// A patch of each card's dark body under its title, as flat [x, y, w, h, ...].
+function augmentProbeRects(tftBounds) {
+  const rects = [];
+  for (const k of [-1, 0, 1]) {
+    const cx = tftBounds.x + tftBounds.width / 2 + k * CARD_SPACING * tftBounds.height;
+    rects.push(
+      Math.round(cx - 0.06 * tftBounds.height),
+      Math.round(tftBounds.y + 0.56 * tftBounds.height),
+      Math.round(0.12 * tftBounds.height),
+      Math.round(0.1 * tftBounds.height)
+    );
   }
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tft-live-"));
-  const lobbyFile = path.join(dir, "lobby.png");
-  const shopFile = path.join(dir, "shop.png");
+  return rects;
+}
+
+// Card bodies are dark navy (>0.5 of the patch); the board is under 0.03.
+// Two of three keeps the previous answer so reroll and hover animations do not flicker,
+// while hiding the cards drops all three at once.
+function augmentCardsVisible(stats, wasVisible) {
+  const dark = asArray(stats).filter((cell) => Number(cell?.[0]) >= 0.3).length;
+  if (dark >= 3) return true;
+  if (dark <= 1) return false;
+  return Boolean(wasVisible);
+}
+
+// A new read replaces the card in the same column and keeps the others,
+// so a reroll or a partial read does not drop cards that were already known.
+function mergeAugmentChoices(current, next, minGap) {
+  const merged = (current || []).filter(
+    (item) => !(next || []).some((fresh) => Math.abs(fresh.box.x + fresh.box.w / 2 - (item.box.x + item.box.w / 2)) < minGap)
+  );
+  return [...merged, ...(next || [])].sort((a, b) => a.box.x - b.box.x).slice(0, 4);
+}
+
+async function readAugments(worker, tftBounds, catalog) {
+  const region = augmentRegion(tftBounds);
+  const scale = augmentOcrScale(tftBounds);
+  const [ocr] = await worker.request(
+    "ocr",
+    { regions: [{ x: region.x, y: region.y, w: region.width, h: region.height, scale }] },
+    4000
+  );
+  return augmentChoicesFromOcr(ocr || {}, catalog, region, scale);
+}
+
+async function scanLive(worker, tftBounds, catalog, meta, pinnedId) {
+  if (!tftBounds || tftBounds.width < 800) {
+    return { shop: [], lobby: [], buys: [], scannedAt: null, error: "TFT window not found" };
+  }
   const lobbyBounds = {
     x: Math.round(tftBounds.x + tftBounds.width * 0.82),
     y: Math.round(tftBounds.y + tftBounds.height * 0.08),
@@ -365,18 +369,13 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
     width: Math.round(tftBounds.width * 0.58),
     height: Math.round(tftBounds.height * 0.13),
   };
-  const augmentFile = path.join(dir, "augments.png");
-  const augmentBounds = augmentRegion(tftBounds);
+  const region = (bounds) => ({ x: bounds.x, y: bounds.y, w: bounds.width, h: bounds.height, scale: 2 });
   try {
-    await captureRegion(lobbyBounds, lobbyFile);
-    await captureRegion(shopBounds, shopFile);
-    await captureRegion(augmentBounds, augmentFile);
-    const [lobbyOcr, shopOcr, augmentOcr] = await Promise.all([
-      ocrJson(lobbyFile),
-      ocrJson(shopFile),
-      ocrJson(augmentFile).catch(() => ({})),
-    ]);
-    const augments = augmentChoicesFromOcr(augmentOcr, catalog, augmentBounds, 2);
+    const [lobbyOcr, shopOcr] = await worker.request(
+      "ocr",
+      { regions: [region(lobbyBounds), region(shopBounds)] },
+      8000
+    );
     const lobbyText = String(lobbyOcr.text || "");
     const shopText = String(shopOcr.text || "");
     const unitNames = (catalog?.shopUnits || []).map((unit) => unit.name);
@@ -393,7 +392,6 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
       shop,
       shopNames: shop.map((slot) => slot.name),
       lobby,
-      augments,
       buys: [],
       lobbyText: lobbyText.trim(),
       shopText: shopText.trim(),
@@ -404,14 +402,20 @@ async function scanLive(tftBounds, catalog, meta, pinnedId) {
     return {
       shop: [],
       lobby: [],
-      augments: [],
       buys: [],
       scannedAt: new Date().toISOString(),
       error: String(err.message || err),
     };
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
   }
 }
 
-module.exports = { scanLive, augmentChoicesFromOcr, augmentRegion };
+module.exports = {
+  scanLive,
+  readAugments,
+  augmentChoicesFromOcr,
+  augmentRegion,
+  augmentOcrScale,
+  augmentProbeRects,
+  augmentCardsVisible,
+  mergeAugmentChoices,
+};

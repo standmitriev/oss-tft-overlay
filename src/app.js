@@ -373,7 +373,7 @@ function augmentScore(augment, comp) {
 }
 
 function augmentPickHtml() {
-  const offered = state.live?.augments || [];
+  const offered = state.live?.augmentOffer || state.live?.augments || [];
   if (offered.length < 2) return "";
   const ranked = rankOfferedAugments(offered, activeComp(), state.catalog);
   const best = ranked[0];

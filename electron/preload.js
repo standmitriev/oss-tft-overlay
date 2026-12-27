@@ -16,4 +16,9 @@ contextBridge.exposeInMainWorld("overlay", {
     ipcRenderer.on("state:update", listener);
     return () => ipcRenderer.removeListener("state:update", listener);
   },
+  onLive: (handler) => {
+    const listener = (_event, live) => handler(live);
+    ipcRenderer.on("live:update", listener);
+    return () => ipcRenderer.removeListener("live:update", listener);
+  },
 });

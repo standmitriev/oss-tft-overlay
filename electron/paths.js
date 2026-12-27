@@ -62,16 +62,16 @@ function settingsPath() {
   return path.join(userDataDir(), "settings.json");
 }
 
-function ocrScriptPath() {
+function screenWorkerPath() {
   if (isPackaged()) {
     return path.join(
       process.resourcesPath,
       "app.asar.unpacked",
       "scripts",
-      "ocr-image.ps1"
+      "screen-worker.ps1"
     );
   }
-  return path.join(bundleRoot(), "scripts", "ocr-image.ps1");
+  return path.join(bundleRoot(), "scripts", "screen-worker.ps1");
 }
 
 module.exports = {
@@ -81,5 +81,5 @@ module.exports = {
   userDataDir,
   ensureUserDataSeeded,
   settingsPath,
-  ocrScriptPath,
+  screenWorkerPath,
 };

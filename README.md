@@ -79,7 +79,7 @@ When the augment choice screen opens, the overlay reads the names of the offered
 - a smaller tier mark above each other card
 - a **Take** line in the Comps panel naming the same augment
 
-The marks are click-through, so you still click the card in the game yourself. Rerolling an augment updates the marks on the next scan, every few seconds. Without a selected comp, the overlay ranks the offered augments by meta tier alone.
+The marks are click-through, so you still click the card in the game yourself. They appear within about a fifth of a second of the cards, follow a reroll within about half a second, and hide while you hide the cards to look at the board. The **Take** line in the Comps panel stays up until you pick. Without a selected comp, the overlay ranks the offered augments by meta tier alone.
 
 ![Take mark on the augment choice screen](docs/screenshots/augment-pick.jpg)
 

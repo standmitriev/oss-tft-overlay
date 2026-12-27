@@ -9,6 +9,7 @@
   "scripts": {
     "start": "electron .",
     "refresh": "node scripts/refresh.js",
+    "test": "node --test",
     "build:win": "electron-builder --win --publish never"
   },
   "devDependencies": {
@@ -25,11 +26,11 @@
       "electron/**/*",
       "src/**/*",
       "data/**/*",
-      "scripts/ocr-image.ps1",
+      "scripts/screen-worker.ps1",
       "package.json"
     ],
     "asarUnpack": [
-      "scripts/ocr-image.ps1"
+      "scripts/screen-worker.ps1"
     ],
     "win": {
       "icon": "build/icon.ico",

@@ -20,7 +20,9 @@ const {
   readLivePatch,
 } = require("./data");
 const { scanLive } = require("./live");
-const { ensureUserDataSeeded, settingsPath } = require("./paths");
+const { ensureUserDataSeeded, settingsPath, screenWorkerPath } = require("./paths");
+const { ScreenWorker } = require("./screen-worker");
+const { AugmentWatch } = require("./augment-watch");
 
 let win;
 let pinWin;
@@ -44,8 +46,13 @@ const POCKETS = {
   lobby: { x: 0.8125, y: 0.82, w: 0.155, h: 0.167 },
 };
 let liveScan = { shop: [], lobby: [], buys: [], scannedAt: null, error: null };
+let augmentLive = { visible: false, augments: [], offer: [] };
 let liveBusy = false;
 let liveTimer;
+// Augment probes get their own worker so a slow shop/lobby OCR never delays them.
+let scanWorker;
+let augmentWorker;
+let augmentWatch;
 let refreshTimer;
 let watchTimer;
 let patchTimer;
@@ -68,7 +75,15 @@ function pngIcon() {
   return nativeImage.createFromBitmap(buf, { width: size, height: size });
 }
 
-function queryTftWindow() {
+async function queryTftWindow() {
+  try {
+    return await scanWorker.request("window", {}, 4000);
+  } catch {
+    return queryTftWindowSpawn();
+  }
+}
+
+function queryTftWindowSpawn() {
   return new Promise((resolve) => {
     const script = `
 $p = Get-Process -Name 'TFTClient-Win64-Shipping' -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -127,11 +142,27 @@ function liveWithBadges() {
       ...player,
       badgeLocal: localBadge(player.badge),
     })),
-    augments: (liveScan.augments || []).map((choice) => ({
+    augments: augmentLive.augments.map((choice) => ({
       ...choice,
       badgeLocal: localBadge(choice.badge),
     })),
+    augmentOffer: augmentLive.offer,
   };
+}
+
+function pushAugments(next) {
+  const offerChanged =
+    next.offer.map((item) => item.apiName).join() !== augmentLive.offer.map((item) => item.apiName).join();
+  augmentLive = next;
+  if (badgeWin && !badgeWin.isDestroyed()) {
+    badgeWin.webContents.send("live:update", liveWithBadges());
+  }
+  if (offerChanged) sendState({}, { search: false });
+}
+
+function augmentBounds() {
+  if (!lastTft.running || !lastTft.physical || overlaysHidden) return null;
+  return lastTft.physical.width >= 800 ? lastTft.physical : null;
 }
 
 function currentState(extra = {}) {
@@ -343,6 +374,8 @@ async function tickTft() {
   if (!lastTft.running) {
     liveScan = { shop: [], lobby: [], buys: [], scannedAt: null, error: null };
   }
+  if (lastTft.running && lastTft.physical) augmentWatch.start();
+  else augmentWatch.stop();
   syncPinWindow();
   placeWindow();
   syncHudWindows();
@@ -354,7 +387,7 @@ async function tickLive() {
   liveBusy = true;
   try {
     const cached = loadCached();
-    liveScan = await scanLive(lastTft.physical, cached.catalog, cached.meta, null);
+    liveScan = await scanLive(scanWorker, lastTft.physical, cached.catalog, cached.meta, null);
     sendState({}, { search: false });
   } finally {
     liveBusy = false;
@@ -645,6 +678,16 @@ function setSeeThrough(value) {
 app.whenReady().then(async () => {
   ensureUserDataSeeded();
   loadSettings();
+  scanWorker = new ScreenWorker(screenWorkerPath(), { name: "scan" });
+  augmentWorker = new ScreenWorker(screenWorkerPath(), { name: "augment" });
+  scanWorker.start();
+  augmentWorker.start();
+  augmentWatch = new AugmentWatch({
+    worker: augmentWorker,
+    getBounds: augmentBounds,
+    getCatalog: () => loadCached().catalog,
+    onChange: pushAugments,
+  });
   createWindow();
   createPinWindow();
   createBadgeWindow();
@@ -757,6 +800,9 @@ app.on("will-quit", () => {
   clearInterval(watchTimer);
   clearInterval(patchTimer);
   clearInterval(liveTimer);
+  if (augmentWatch) augmentWatch.stop();
+  if (scanWorker) scanWorker.stop();
+  if (augmentWorker) augmentWorker.stop();
 });
 
 app.on("window-all-closed", () => {

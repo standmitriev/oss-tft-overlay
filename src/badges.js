@@ -30,7 +30,10 @@ function activeComp(state) {
   })[0] || null;
 }
 
+let lastState = null;
+
 function render(state) {
+  lastState = state;
   const comp = activeComp(state);
   const wanted = new Set((comp?.units || []).map((unit) => unit.name.toLowerCase()));
   const bits = [];
@@ -63,6 +66,9 @@ function render(state) {
 }
 
 window.overlay.onState(render);
+window.overlay.onLive((live) => {
+  if (lastState) render({ ...lastState, live });
+});
 window.overlay.getState().then(render);
 window.addEventListener("storage", () => {
   window.overlay.getState().then(render);
