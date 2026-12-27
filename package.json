@@ -4,12 +4,55 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "Ad-free Teamfight Tactics overlay with live meta comps",
+  "author": "Stanislav Osokin",
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "refresh": "node scripts/refresh.js"
+    "refresh": "node scripts/refresh.js",
+    "build:win": "electron-builder --win"
   },
   "devDependencies": {
-    "electron": "^39.2.7"
+    "electron": "^39.2.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.stanislavos.tft-overlay",
+    "productName": "TFT Overlay",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "data/**/*",
+      "scripts/ocr-image.ps1",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "scripts/ocr-image.ps1"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "TFT-Overlay-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }

@@ -1,11 +1,22 @@
 const fs = require("fs");
 const path = require("path");
+const { ensureUserDataSeeded } = require("./paths");
 
-const ROOT = path.join(__dirname, "..");
-const DATA_DIR = path.join(ROOT, "data");
-const META_PATH = path.join(DATA_DIR, "meta.json");
-const CATALOG_PATH = path.join(DATA_DIR, "catalog.json");
-const GUIDES_PATH = path.join(DATA_DIR, "comp-guides.json");
+function dataDir() {
+  return ensureUserDataSeeded();
+}
+
+function metaPath() {
+  return path.join(dataDir(), "meta.json");
+}
+
+function catalogPath() {
+  return path.join(dataDir(), "catalog.json");
+}
+
+function guidesPath() {
+  return path.join(dataDir(), "comp-guides.json");
+}
 
 const COMPS_URL =
   "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100&patch=current";
@@ -20,7 +31,7 @@ const AUGMENT_TIERS_URL =
 const DDRAGON_VERSION = "16.24.1";
 
 function ensureDir() {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.mkdirSync(dataDir(), { recursive: true });
 }
 
 function readJson(file) {
@@ -467,8 +478,8 @@ async function refreshAll(reason = "manual") {
     comps,
   };
 
-  writeJson(CATALOG_PATH, catalog);
-  writeJson(META_PATH, meta);
+  writeJson(catalogPath(), catalog);
+  writeJson(metaPath(), meta);
   return { meta, catalog };
 }
 
@@ -478,10 +489,11 @@ async function readLivePatch() {
 }
 
 function loadCached() {
+  ensureUserDataSeeded();
   return {
-    meta: readJson(META_PATH),
-    catalog: readJson(CATALOG_PATH),
-    guides: readJson(GUIDES_PATH)?.guides || [],
+    meta: readJson(metaPath()),
+    catalog: readJson(catalogPath()),
+    guides: readJson(guidesPath())?.guides || [],
   };
 }
 
@@ -491,10 +503,18 @@ function isStale(meta, maxAgeMs = 6 * 60 * 60 * 1000) {
 }
 
 module.exports = {
-  DATA_DIR,
-  META_PATH,
-  CATALOG_PATH,
-  GUIDES_PATH,
+  get DATA_DIR() {
+    return dataDir();
+  },
+  get META_PATH() {
+    return metaPath();
+  },
+  get CATALOG_PATH() {
+    return catalogPath();
+  },
+  get GUIDES_PATH() {
+    return guidesPath();
+  },
   refreshAll,
   loadCached,
   isStale,

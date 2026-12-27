@@ -3,7 +3,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const OCR_SCRIPT = path.join(__dirname, "..", "scripts", "ocr-image.ps1");
+const { ocrScriptPath } = require("./paths");
 
 function run(command, args) {
   return new Promise((resolve, reject) => {
@@ -35,11 +35,11 @@ $bmp.Dispose()
 }
 
 function ocrFile(file) {
-  return run("powershell.exe", ["-NoProfile", "-File", OCR_SCRIPT, "-Path", file]);
+  return run("powershell.exe", ["-NoProfile", "-File", ocrScriptPath(), "-Path", file]);
 }
 
 function ocrJson(file) {
-  return run("powershell.exe", ["-NoProfile", "-File", OCR_SCRIPT, "-Path", file, "-Json"]).then((text) =>
+  return run("powershell.exe", ["-NoProfile", "-File", ocrScriptPath(), "-Path", file, "-Json"]).then((text) =>
     JSON.parse(String(text || "{}").replace(/^\uFEFF/, "").replace(/[\u0000-\u001F]+/g, " "))
   );
 }

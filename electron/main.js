@@ -20,6 +20,7 @@ const {
   readLivePatch,
 } = require("./data");
 const { scanLive } = require("./live");
+const { ensureUserDataSeeded, settingsPath } = require("./paths");
 
 let win;
 let pinWin;
@@ -31,7 +32,6 @@ let tray;
 let clickThrough = false;
 let compact = false;
 let seeThrough = false;
-const SETTINGS_PATH = path.join(__dirname, "..", "data", "settings.json");
 let overlaysHidden = false;
 let shopDismissed = false;
 let lobbyDismissed = false;
@@ -628,7 +628,7 @@ function setClickThrough(value) {
 
 function loadSettings() {
   try {
-    const raw = JSON.parse(fs.readFileSync(SETTINGS_PATH, "utf8"));
+    const raw = JSON.parse(fs.readFileSync(settingsPath(), "utf8"));
     seeThrough = Boolean(raw.seeThrough);
   } catch {
     seeThrough = false;
@@ -637,12 +637,13 @@ function loadSettings() {
 
 function setSeeThrough(value) {
   seeThrough = Boolean(value);
-  fs.writeFileSync(SETTINGS_PATH, JSON.stringify({ seeThrough }, null, 2));
+  fs.writeFileSync(settingsPath(), JSON.stringify({ seeThrough }, null, 2));
   if (tray) tray.setContextMenu(trayMenu());
   sendState();
 }
 
 app.whenReady().then(async () => {
+  ensureUserDataSeeded();
   loadSettings();
   createWindow();
   createPinWindow();

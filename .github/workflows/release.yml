@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Sync package version to tag
+        shell: pwsh
+        run: |
+          $tag = "$env:GITHUB_REF_NAME"
+          if ($tag -match '^v(.+)$') { $ver = $Matches[1] } else { throw "Tag must look like v1.2.3" }
+          npm version $ver --no-git-tag-version --allow-same-version
+
+      - name: Install and build
+        run: npm ci && npm run build:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Rename portable zip
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem dist/*-win.zip | Select-Object -First 1
+          if (-not $zip) { throw "Portable zip not found in dist/" }
+          Move-Item $zip.FullName dist/TFT-Overlay-Portable.zip -Force
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/TFT-Overlay-Setup.exe
+            dist/TFT-Overlay-Portable.zip
