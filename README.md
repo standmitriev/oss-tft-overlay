@@ -115,3 +115,7 @@ The overlay pulls live comp stats on its own, so there is nothing to update by h
 ## How it reads the game
 
 The overlay finds the TFT window, takes screenshots of the shop, player list, and augment card areas, and reads them with the built-in Windows OCR engine. It does not read game memory, inject into TFT, or click, buy, or pick anything for you. Its marks never take focus or mouse clicks from the game. It only shows public stats and reference info.
+
+## License
+
+This project is licensed under the [Apache License 2.0](LICENSE).

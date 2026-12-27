@@ -2,6 +2,7 @@
   "name": "tft-overlay",
   "version": "1.0.0",
   "private": true,
+  "license": "Apache-2.0",
   "description": "Ad-free Teamfight Tactics overlay with live meta comps",
   "main": "electron/main.js",
   "scripts": {
