@@ -1,0 +1,4545 @@
+{
+  "updatedAt": "2026-12-27T14:15:17.241Z",
+  "guides": [
+    {
+      "name": "Deadly Duet",
+      "source": "Mobalytics",
+      "units": [
+        "K'Sante",
+        "Gragas",
+        "Qiyana",
+        "Kennen",
+        "Ekko",
+        "Evelynn",
+        "Aurora",
+        "Graves"
+      ],
+      "rows": {
+        "front": [
+          "K'Sante",
+          "Gragas",
+          "Qiyana"
+        ],
+        "second": [
+          "Kennen"
+        ],
+        "third": [
+          "Ekko",
+          "Evelynn"
+        ],
+        "back": [
+          "Aurora",
+          "Graves"
+        ]
+      },
+      "compIds": [
+        "431010"
+      ]
+    },
+    {
+      "name": "Draven n Bass",
+      "source": "Mobalytics",
+      "units": [
+        "Braum",
+        "Swain",
+        "Illaoi",
+        "Olaf",
+        "Twisted Fate",
+        "Vayne",
+        "Draven",
+        "Kai'Sa"
+      ],
+      "rows": {
+        "front": [
+          "Braum",
+          "Swain",
+          "Illaoi",
+          "Olaf"
+        ],
+        "back": [
+          "Twisted Fate",
+          "Vayne",
+          "Draven",
+          "Kai'Sa"
+        ]
+      },
+      "compIds": [
+        "431022"
+      ]
+    },
+    {
+      "name": "Wall of Sound",
+      "source": "Mobalytics",
+      "units": [
+        "Yorick",
+        "Zac",
+        "Pyke",
+        "Olaf",
+        "Graves",
+        "Taric",
+        "Twisted Fate",
+        "Vayne",
+        "Gnar"
+      ],
+      "rows": {
+        "front": [
+          "Yorick",
+          "Zac"
+        ],
+        "second": [
+          "Pyke",
+          "Olaf"
+        ],
+        "third": [
+          "Graves",
+          "Taric"
+        ],
+        "back": [
+          "Twisted Fate",
+          "Vayne",
+          "Gnar"
+        ]
+      },
+      "compIds": [
+        "431013",
+        "431026"
+      ]
+    },
+    {
+      "name": "Smeech Operator",
+      "source": "Mobalytics",
+      "units": [
+        "Locke",
+        "Yorick",
+        "Galio",
+        "Swain",
+        "Olaf",
+        "Smeech",
+        "Kayle",
+        "Mel",
+        "Bard"
+      ],
+      "rows": {
+        "front": [
+          "Locke",
+          "Yorick",
+          "Galio",
+          "Swain",
+          "Olaf"
+        ],
+        "third": [
+          "Smeech"
+        ],
+        "back": [
+          "Kayle",
+          "Mel",
+          "Bard"
+        ]
+      },
+      "compIds": [
+        "431007"
+      ]
+    },
+    {
+      "name": "Backline Bangers",
+      "source": "Mobalytics",
+      "units": [
+        "Alistar",
+        "Locke",
+        "Galio",
+        "Swain",
+        "Pyke",
+        "Aurora",
+        "Mel",
+        "Bard"
+      ],
+      "rows": {
+        "front": [
+          "Alistar",
+          "Locke",
+          "Galio",
+          "Swain"
+        ],
+        "back": [
+          "Pyke",
+          "Aurora",
+          "Mel",
+          "Bard"
+        ]
+      },
+      "compIds": [
+        "431034"
+      ]
+    },
+    {
+      "name": "SeraGuards",
+      "source": "Mobalytics",
+      "units": [
+        "Vi",
+        "Leona",
+        "K'Sante",
+        "Nasus",
+        "Kennen",
+        "Lillia",
+        "Jax",
+        "Seraphine"
+      ],
+      "rows": {
+        "front": [
+          "Vi",
+          "Leona",
+          "K'Sante",
+          "Nasus",
+          "Kennen",
+          "Lillia"
+        ],
+        "third": [
+          "Jax"
+        ],
+        "back": [
+          "Seraphine"
+        ]
+      },
+      "compIds": [
+        "431005"
+      ]
+    },
+    {
+      "name": "Greatest Tricks",
+      "source": "Mobalytics",
+      "units": [
+        "Yorick",
+        "Zac",
+        "Braum",
+        "Olaf",
+        "Twisted Fate",
+        "Vayne",
+        "Draven",
+        "Gnar"
+      ],
+      "rows": {
+        "front": [
+          "Yorick",
+          "Zac",
+          "Braum",
+          "Olaf"
+        ],
+        "back": [
+          "Twisted Fate",
+          "Vayne",
+          "Draven",
+          "Gnar"
+        ]
+      },
+      "compIds": [
+        "431026",
+        "431013"
+      ]
+    },
+    {
+      "name": "Classical Carnage",
+      "source": "Mobalytics",
+      "units": [
+        "Thresh",
+        "Smeech",
+        "Vladimir",
+        "Galio",
+        "K'Sante",
+        "Nasus",
+        "Jhin",
+        "Mel",
+        "Lucian"
+      ],
+      "rows": {
+        "front": [
+          "Thresh"
+        ],
+        "third": [
+          "Smeech",
+          "Vladimir",
+          "Galio",
+          "K'Sante",
+          "Nasus"
+        ],
+        "back": [
+          "Jhin",
+          "Mel",
+          "Lucian"
+        ]
+      },
+      "compIds": [
+        "431004"
+      ]
+    },
+    {
+      "name": "Pop and Volley",
+      "source": "Mobalytics",
+      "units": [
+        "Annie",
+        "Yorick",
+        "Zac",
+        "Syndra",
+        "Taric",
+        "Ashe",
+        "Lulu",
+        "Ziggs"
+      ],
+      "rows": {
+        "front": [
+          "Annie"
+        ],
+        "second": [
+          "Yorick",
+          "Zac"
+        ],
+        "third": [
+          "Syndra",
+          "Taric"
+        ],
+        "back": [
+          "Ashe",
+          "Lulu",
+          "Ziggs"
+        ]
+      },
+      "compIds": [
+        "431000"
+      ]
+    },
+    {
+      "name": "Mosh Pit Mayhem",
+      "source": "Mobalytics",
+      "units": [
+        "Rell",
+        "Garen",
+        "Yorick",
+        "Viego",
+        "Olaf",
+        "Mordekaiser",
+        "Nidalee",
+        "Mel",
+        "Karthus"
+      ],
+      "rows": {
+        "front": [
+          "Rell",
+          "Garen",
+          "Yorick",
+          "Viego",
+          "Olaf"
+        ],
+        "third": [
+          "Mordekaiser"
+        ],
+        "back": [
+          "Nidalee",
+          "Mel",
+          "Karthus"
+        ]
+      },
+      "compIds": [
+        "431001"
+      ]
+    },
+    {
+      "name": "Ahri's Groove",
+      "source": "Mobalytics",
+      "units": [
+        "Garen",
+        "Leona",
+        "Galio",
+        "K'Sante",
+        "Illaoi",
+        "Smeech",
+        "Ahri",
+        "Yuumi",
+        "Lucian"
+      ],
+      "rows": {
+        "front": [
+          "Garen",
+          "Leona",
+          "Galio",
+          "K'Sante",
+          "Illaoi"
+        ],
+        "third": [
+          "Smeech"
+        ],
+        "back": [
+          "Ahri",
+          "Yuumi",
+          "Lucian"
+        ]
+      },
+      "compIds": [
+        "431011"
+      ]
+    },
+    {
+      "name": "Nine at the Disco",
+      "source": "Mobalytics",
+      "units": [
+        "Smeech",
+        "Dr. Mundo",
+        "Vi",
+        "Leona",
+        "Galio",
+        "Jax",
+        "Nunu & Willump",
+        "Zeri",
+        "Bard"
+      ],
+      "rows": {
+        "front": [
+          "Smeech",
+          "Dr. Mundo",
+          "Vi",
+          "Leona",
+          "Galio",
+          "Jax"
+        ],
+        "second": [
+          "Nunu & Willump"
+        ],
+        "back": [
+          "Zeri",
+          "Bard"
+        ]
+      },
+      "compIds": [
+        "431056"
+      ]
+    },
+    {
+      "name": "Slayin Alive",
+      "source": "Mobalytics",
+      "units": [
+        "Amumu",
+        "Garen",
+        "Yasuo",
+        "Yone",
+        "Briar",
+        "Viego",
+        "Camille",
+        "Kayn"
+      ],
+      "rows": {
+        "front": [
+          "Amumu"
+        ],
+        "second": [
+          "Garen"
+        ],
+        "third": [
+          "Yasuo",
+          "Yone",
+          "Briar",
+          "Viego",
+          "Camille",
+          "Kayn"
+        ]
+      },
+      "compIds": [
+        "431008",
+        "431045"
+      ]
+    },
+    {
+      "name": "Gu Feng Groove",
+      "source": "Mobalytics",
+      "units": [
+        "Dr. Mundo",
+        "Lee Sin",
+        "Leona",
+        "Wukong",
+        "K'Sante",
+        "Janna",
+        "Miss Fortune",
+        "Alune",
+        "Xayah"
+      ],
+      "rows": {
+        "front": [
+          "Dr. Mundo",
+          "Lee Sin",
+          "Leona",
+          "Wukong",
+          "K'Sante"
+        ],
+        "back": [
+          "Janna",
+          "Miss Fortune",
+          "Alune",
+          "Xayah"
+        ]
+      },
+      "compIds": [
+        "431032"
+      ]
+    },
+    {
+      "name": "Jazz Fusion",
+      "source": "Mobalytics",
+      "units": [
+        "Shyvana",
+        "Braum",
+        "Galio",
+        "Annie",
+        "Smeech",
+        "Jinx",
+        "Mel",
+        "Yuumi",
+        "Lucian"
+      ],
+      "rows": {
+        "front": [
+          "Shyvana",
+          "Braum",
+          "Galio",
+          "Annie"
+        ],
+        "third": [
+          "Smeech"
+        ],
+        "back": [
+          "Jinx",
+          "Mel",
+          "Yuumi",
+          "Lucian"
+        ]
+      },
+      "compIds": [
+        "431014"
+      ]
+    },
+    {
+      "name": "K/DA Rising Stars",
+      "source": "Mobalytics",
+      "units": [
+        "Leona",
+        "Ekko",
+        "Gragas",
+        "Lillia",
+        "Evelynn",
+        "Akali",
+        "Seraphine",
+        "Neeko"
+      ],
+      "rows": {
+        "front": [
+          "Leona",
+          "Ekko",
+          "Gragas",
+          "Lillia"
+        ],
+        "second": [
+          "Evelynn"
+        ],
+        "third": [
+          "Akali"
+        ],
+        "back": [
+          "Seraphine",
+          "Neeko"
+        ]
+      },
+      "compIds": [
+        "431035",
+        "431061"
+      ]
+    },
+    {
+      "name": "Bling and Blues",
+      "source": "Mobalytics",
+      "units": [
+        "Amumu",
+        "Akali",
+        "Yasuo",
+        "Yone",
+        "Ekko",
+        "Qiyana",
+        "Miss Fortune",
+        "Senna"
+      ],
+      "rows": {
+        "front": [
+          "Amumu"
+        ],
+        "third": [
+          "Akali",
+          "Yasuo",
+          "Yone",
+          "Ekko",
+          "Qiyana"
+        ],
+        "back": [
+          "Miss Fortune",
+          "Senna"
+        ]
+      },
+      "compIds": [
+        "431015",
+        "431059"
+      ]
+    },
+    {
+      "name": "Beach Party",
+      "source": "Mobalytics",
+      "units": [
+        "Zac",
+        "Illaoi",
+        "Renekton",
+        "Pyke",
+        "Graves",
+        "Taric",
+        "Taliyah",
+        "Yuumi",
+        "Syndra"
+      ],
+      "rows": {
+        "front": [
+          "Zac",
+          "Illaoi"
+        ],
+        "second": [
+          "Renekton"
+        ],
+        "third": [
+          "Pyke",
+          "Graves",
+          "Taric"
+        ],
+        "back": [
+          "Taliyah",
+          "Yuumi",
+          "Syndra"
+        ]
+      },
+      "compIds": [
+        "431006",
+        "431036"
+      ]
+    },
+    {
+      "name": "The Axe Factor",
+      "source": "Mobalytics",
+      "units": [
+        "Braum",
+        "Garen",
+        "Yorick",
+        "Viego",
+        "Twisted Fate",
+        "Yone",
+        "Draven",
+        "Kai'Sa",
+        "Gnar"
+      ],
+      "rows": {
+        "front": [
+          "Braum"
+        ],
+        "third": [
+          "Garen",
+          "Yorick",
+          "Viego"
+        ],
+        "back": [
+          "Twisted Fate",
+          "Yone",
+          "Draven",
+          "Kai'Sa",
+          "Gnar"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Malzart",
+      "source": "Mobalytics",
+      "units": [
+        "Ekko",
+        "Baron Nashor",
+        "Braum",
+        "Alune",
+        "Malzahar",
+        "Lux",
+        "Neeko"
+      ],
+      "rows": {
+        "front": [
+          "Ekko"
+        ],
+        "third": [
+          "Baron Nashor",
+          "Braum"
+        ],
+        "back": [
+          "Alune",
+          "Malzahar",
+          "Lux",
+          "Neeko"
+        ]
+      },
+      "compIds": [
+        "431017"
+      ]
+    },
+    {
+      "name": "Ricochet Riffs",
+      "source": "Mobalytics",
+      "units": [
+        "Smeech",
+        "Rell",
+        "Yone",
+        "Galio",
+        "Swain",
+        "Pyke",
+        "Vladimir",
+        "Vayne",
+        "Samira"
+      ],
+      "rows": {
+        "front": [
+          "Smeech",
+          "Rell",
+          "Yone",
+          "Galio",
+          "Swain"
+        ],
+        "third": [
+          "Pyke",
+          "Vladimir"
+        ],
+        "back": [
+          "Vayne",
+          "Samira"
+        ]
+      },
+      "compIds": [
+        "431046"
+      ]
+    },
+    {
+      "name": "Blood and Thunder",
+      "source": "Mobalytics",
+      "units": [
+        "Smeech",
+        "Rell",
+        "Galio",
+        "K'Sante",
+        "Swain",
+        "Nasus",
+        "Vladimir",
+        "Zeri",
+        "Bard"
+      ],
+      "rows": {
+        "front": [
+          "Smeech",
+          "Rell",
+          "Galio",
+          "K'Sante",
+          "Swain",
+          "Nasus"
+        ],
+        "second": [
+          "Vladimir"
+        ],
+        "back": [
+          "Zeri",
+          "Bard"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Heartsteel Fan Club",
+      "source": "Mobalytics",
+      "units": [
+        "Dr. Mundo",
+        "Leona",
+        "K'Sante",
+        "Kayn",
+        "Sett",
+        "Yone",
+        "Aphelios",
+        "Alune",
+        "Ezreal"
+      ],
+      "rows": {
+        "front": [
+          "Dr. Mundo",
+          "Leona",
+          "K'Sante",
+          "Kayn",
+          "Sett"
+        ],
+        "third": [
+          "Yone"
+        ],
+        "back": [
+          "Aphelios",
+          "Alune",
+          "Ezreal"
+        ]
+      },
+      "compIds": [
+        "431049"
+      ]
+    },
+    {
+      "name": "100% Chance of Slay",
+      "source": "Mobalytics",
+      "units": [
+        "Akali",
+        "Leona",
+        "Ekko",
+        "Gragas",
+        "Lillia",
+        "Evelynn",
+        "Twisted Fate",
+        "Kai'Sa",
+        "Samira"
+      ],
+      "rows": {
+        "front": [
+          "Akali",
+          "Leona",
+          "Ekko",
+          "Gragas",
+          "Lillia"
+        ],
+        "third": [
+          "Evelynn"
+        ],
+        "back": [
+          "Twisted Fate",
+          "Kai'Sa",
+          "Samira"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Hype Train",
+      "source": "Mobalytics",
+      "units": [
+        "Garen",
+        "Swain",
+        "Kobuko",
+        "Teemo",
+        "Lulu",
+        "Seraphine",
+        "Tristana",
+        "Ziggs"
+      ],
+      "rows": {
+        "front": [
+          "Garen",
+          "Swain",
+          "Kobuko"
+        ],
+        "back": [
+          "Teemo",
+          "Lulu",
+          "Seraphine",
+          "Tristana",
+          "Ziggs"
+        ]
+      },
+      "compIds": [
+        "431019"
+      ]
+    },
+    {
+      "name": "Lifeguard on Duty",
+      "source": "Mobalytics",
+      "units": [
+        "Zac",
+        "Nunu & Willump",
+        "Graves",
+        "Renekton",
+        "Taric",
+        "Taliyah",
+        "Syndra",
+        "Ashe"
+      ],
+      "rows": {
+        "front": [
+          "Zac"
+        ],
+        "third": [
+          "Nunu & Willump",
+          "Graves",
+          "Renekton",
+          "Taric"
+        ],
+        "back": [
+          "Taliyah",
+          "Syndra",
+          "Ashe"
+        ]
+      },
+      "compIds": [
+        "431036",
+        "431006"
+      ]
+    },
+    {
+      "name": "Fox in the Spotlight",
+      "source": "Mobalytics",
+      "units": [
+        "Garen",
+        "Leona",
+        "Yone",
+        "K'Sante",
+        "Viego",
+        "Ahri",
+        "Alune",
+        "Malzahar"
+      ],
+      "rows": {
+        "front": [
+          "Garen"
+        ],
+        "third": [
+          "Leona",
+          "Yone",
+          "K'Sante",
+          "Viego"
+        ],
+        "back": [
+          "Ahri",
+          "Alune",
+          "Malzahar"
+        ]
+      },
+      "compIds": [
+        "431009"
+      ]
+    },
+    {
+      "name": "Dancin n Prancin",
+      "source": "Mobalytics",
+      "units": [
+        "Akali",
+        "Leona",
+        "Ekko",
+        "Gragas",
+        "Lillia",
+        "Evelynn",
+        "Seraphine",
+        "Neeko"
+      ],
+      "rows": {
+        "front": [
+          "Akali",
+          "Leona",
+          "Ekko",
+          "Gragas",
+          "Lillia"
+        ],
+        "second": [
+          "Evelynn"
+        ],
+        "back": [
+          "Seraphine",
+          "Neeko"
+        ]
+      },
+      "compIds": [
+        "431035",
+        "431061"
+      ]
+    },
+    {
+      "name": "Punch Line",
+      "source": "Mobalytics",
+      "units": [
+        "Nunu & Willump",
+        "Leona",
+        "Yone",
+        "K'Sante",
+        "Kayn",
+        "Aphelios",
+        "Alune",
+        "Ezreal",
+        "Sett"
+      ],
+      "rows": {
+        "front": [
+          "Nunu & Willump",
+          "Leona",
+          "Yone",
+          "K'Sante",
+          "Kayn"
+        ],
+        "back": [
+          "Aphelios",
+          "Alune",
+          "Ezreal",
+          "Sett"
+        ]
+      },
+      "compIds": [
+        "431049"
+      ]
+    },
+    {
+      "name": "Two Much Draven",
+      "source": "Mobalytics",
+      "units": [
+        "Amumu",
+        "Twisted Fate",
+        "Vayne",
+        "Draven x2",
+        "Kai'Sa x2"
+      ],
+      "rows": {
+        "front": [
+          "Amumu"
+        ],
+        "second": [
+          "Amumu"
+        ],
+        "back": [
+          "Twisted Fate",
+          "Vayne",
+          "Draven x2",
+          "Kai'Sa x2"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Ionic Icons",
+      "source": "Mobalytics",
+      "units": [
+        "Shyvana",
+        "Vi",
+        "Elise",
+        "Gwen",
+        "Tibbers",
+        "Annie",
+        "Miss Fortune",
+        "Aurora",
+        "Jinx"
+      ],
+      "rows": {
+        "front": [
+          "Shyvana"
+        ],
+        "second": [
+          "Vi",
+          "Elise"
+        ],
+        "third": [
+          "Gwen",
+          "Tibbers",
+          "Annie"
+        ],
+        "back": [
+          "Miss Fortune",
+          "Aurora",
+          "Jinx"
+        ]
+      },
+      "compIds": [
+        "431025"
+      ]
+    },
+    {
+      "name": "Renegade Radio",
+      "source": "Mobalytics",
+      "units": [
+        "Vi",
+        "Yorick",
+        "Zac",
+        "Qiyana",
+        "Taric",
+        "Pyke",
+        "Graves",
+        "Aurora",
+        "Evelynn"
+      ],
+      "rows": {
+        "front": [
+          "Vi",
+          "Yorick",
+          "Zac",
+          "Qiyana",
+          "Taric"
+        ],
+        "third": [
+          "Pyke",
+          "Graves"
+        ],
+        "back": [
+          "Aurora",
+          "Evelynn"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Heartbreak Harmonies",
+      "source": "Mobalytics",
+      "units": [
+        "Amumu",
+        "Galio",
+        "K'Sante",
+        "Swain",
+        "Jax",
+        "Mel",
+        "Bard"
+      ],
+      "rows": {
+        "front": [
+          "Amumu"
+        ],
+        "third": [
+          "Galio",
+          "K'Sante",
+          "Swain",
+          "Jax"
+        ],
+        "back": [
+          "Mel",
+          "Bard"
+        ]
+      },
+      "compIds": [
+        "431024"
+      ]
+    },
+    {
+      "name": "Bite Marks",
+      "source": "Mobalytics",
+      "units": [
+        "Shyvana",
+        "Swain",
+        "Tibbers",
+        "Annie",
+        "Elise",
+        "Sett",
+        "Gwen",
+        "Aurora",
+        "Jinx"
+      ],
+      "rows": {
+        "front": [
+          "Shyvana",
+          "Swain",
+          "Tibbers",
+          "Annie",
+          "Elise",
+          "Sett"
+        ],
+        "second": [
+          "Gwen"
+        ],
+        "back": [
+          "Aurora",
+          "Jinx"
+        ]
+      },
+      "compIds": [
+        "431025"
+      ]
+    },
+    {
+      "name": "Annie Hero Augment",
+      "source": "Mobalytics",
+      "units": [
+        "Shyvana",
+        "K'Sante",
+        "Tibbers",
+        "Elise",
+        "Gwen",
+        "Aurora",
+        "Jinx",
+        "Mel",
+        "Annie"
+      ],
+      "rows": {
+        "front": [
+          "Shyvana",
+          "K'Sante",
+          "Tibbers",
+          "Elise"
+        ],
+        "second": [
+          "Gwen"
+        ],
+        "back": [
+          "Aurora",
+          "Jinx",
+          "Mel",
+          "Annie"
+        ]
+      },
+      "compIds": [
+        "431025",
+        "431023"
+      ]
+    },
+    {
+      "name": "We Will Rock You",
+      "source": "Mobalytics",
+      "units": [
+        "Locke",
+        "Yorick",
+        "Swain",
+        "Camille",
+        "Olaf",
+        "Pyke",
+        "Vayne",
+        "Gnar",
+        "Varus"
+      ],
+      "rows": {
+        "front": [
+          "Locke",
+          "Yorick",
+          "Swain",
+          "Camille",
+          "Olaf"
+        ],
+        "third": [
+          "Pyke"
+        ],
+        "back": [
+          "Vayne",
+          "Gnar",
+          "Varus"
+        ]
+      },
+      "compIds": [
+        "431018"
+      ]
+    },
+    {
+      "name": "He's Electric",
+      "source": "Mobalytics",
+      "units": [
+        "Akali",
+        "Leona",
+        "K'Sante",
+        "Jax",
+        "Nasus",
+        "Kennen",
+        "Lillia",
+        "Senna"
+      ],
+      "rows": {
+        "front": [
+          "Akali",
+          "Leona",
+          "K'Sante",
+          "Jax",
+          "Nasus",
+          "Kennen",
+          "Lillia"
+        ],
+        "back": [
+          "Senna"
+        ]
+      },
+      "compIds": [
+        "431005"
+      ]
+    },
+    {
+      "name": "K/DA World Tour",
+      "source": "Mobalytics",
+      "units": [
+        "Dr. Mundo",
+        "Garen",
+        "Leona",
+        "Gragas",
+        "Lillia",
+        "Evelynn",
+        "Akali",
+        "Ahri",
+        "Kai'Sa"
+      ],
+      "rows": {
+        "front": [
+          "Dr. Mundo",
+          "Garen",
+          "Leona",
+          "Gragas",
+          "Lillia"
+        ],
+        "second": [
+          "Evelynn"
+        ],
+        "third": [
+          "Akali"
+        ],
+        "back": [
+          "Ahri",
+          "Kai'Sa"
+        ]
+      },
+      "compIds": [
+        "431061"
+      ]
+    },
+    {
+      "name": "Axe Crescendo",
+      "source": "Mobalytics",
+      "units": [
+        "Yorick",
+        "Zac",
+        "Braum",
+        "Annie",
+        "Taric",
+        "Graves",
+        "Karthus",
+        "Olaf"
+      ],
+      "rows": {
+        "front": [
+          "Yorick",
+          "Zac",
+          "Braum",
+          "Annie",
+          "Taric"
+        ],
+        "third": [
+          "Graves"
+        ],
+        "back": [
+          "Karthus",
+          "Olaf"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Guns N Encores",
+      "source": "Mobalytics",
+      "units": [
+        "Galio",
+        "K'Sante",
+        "Nasus",
+        "Sett",
+        "Jhin",
+        "Yuumi",
+        "Ezreal",
+        "Lucian"
+      ],
+      "rows": {
+        "front": [
+          "Galio",
+          "K'Sante",
+          "Nasus",
+          "Sett"
+        ],
+        "back": [
+          "Jhin",
+          "Yuumi",
+          "Ezreal",
+          "Lucian"
+        ]
+      },
+      "compIds": [
+        "431042"
+      ]
+    },
+    {
+      "name": "Swifties",
+      "source": "Mobalytics",
+      "units": [
+        "Smeech",
+        "Zac",
+        "Galio",
+        "K'Sante",
+        "Renekton",
+        "Jax",
+        "Vi",
+        "Bard",
+        "Ashe"
+      ],
+      "rows": {
+        "front": [
+          "Smeech",
+          "Zac",
+          "Galio",
+          "K'Sante",
+          "Renekton"
+        ],
+        "second": [
+          "Jax"
+        ],
+        "third": [
+          "Vi"
+        ],
+        "back": [
+          "Bard",
+          "Ashe"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "No Kayn No Gain",
+      "source": "Mobalytics",
+      "units": [
+        "Yasuo",
+        "Yone",
+        "K'Sante",
+        "Elise",
+        "Kayn",
+        "Sett",
+        "Nasus",
+        "Katarina"
+      ],
+      "rows": {
+        "front": [
+          "Yasuo",
+          "Yone",
+          "K'Sante",
+          "Elise",
+          "Kayn",
+          "Sett"
+        ],
+        "second": [
+          "Nasus",
+          "Katarina"
+        ]
+      },
+      "compIds": []
+    },
+    {
+      "name": "Hyperpop Reroll",
+      "source": "TFT Academy",
+      "units": [
+        "Kobuko",
+        "Swain",
+        "Ziggs",
+        "Seraphine",
+        "Teemo",
+        "Lulu",
+        "Tristana"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Kobuko",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Swain",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Ziggs",
+          "Seraphine",
+          "Teemo",
+          "Lulu",
+          null,
+          null,
+          "Tristana"
+        ]
+      ],
+      "compIds": [
+        "431019"
+      ]
+    },
+    {
+      "name": "Malzahar Prodigy",
+      "source": "TFT Academy",
+      "units": [
+        "Amumu",
+        "Dr. Mundo",
+        "Ekko",
+        "Braum",
+        "Neeko",
+        "Lux",
+        "Alune",
+        "Malzahar"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Amumu",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Dr. Mundo",
+          "Ekko",
+          "Braum",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Neeko",
+          "Lux",
+          "Alune",
+          "Malzahar"
+        ]
+      ],
+      "compIds": [
+        "431017"
+      ]
+    },
+    {
+      "name": "K/DA RE/ROLL",
+      "source": "TFT Academy",
+      "units": [
+        "Evelynn",
+        "Gragas",
+        "Leona",
+        "Ekko",
+        "Lillia",
+        "Neeko",
+        "Seraphine",
+        "Kai'Sa"
+      ],
+      "hexes": [
+        [
+          "Evelynn",
+          null,
+          "Gragas",
+          "Leona",
+          "Ekko",
+          "Lillia",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Neeko",
+          "Seraphine",
+          "Kai'Sa",
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431035",
+        "431061"
+      ]
+    },
+    {
+      "name": "Ionic Spark",
+      "source": "TFT Academy",
+      "units": [
+        "Shyvana",
+        "Tibbers",
+        "K'Sante",
+        "Elise",
+        "Gwen",
+        "Annie",
+        "Jinx",
+        "Miss Fortune",
+        "Aurora"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Shyvana",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Tibbers",
+          "K'Sante",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Elise",
+          "Gwen",
+          "Annie",
+          null,
+          null
+        ],
+        [
+          "Jinx",
+          null,
+          "Miss Fortune",
+          null,
+          null,
+          null,
+          "Aurora"
+        ]
+      ],
+      "compIds": [
+        "431025",
+        "431023"
+      ]
+    },
+    {
+      "name": "BEAST Gu Feng",
+      "source": "TFT Academy",
+      "units": [
+        "K'Sante",
+        "Leona",
+        "Dr. Mundo",
+        "Lee Sin",
+        "Wukong",
+        "Miss Fortune",
+        "Alune",
+        "Janna",
+        "Xayah"
+      ],
+      "hexes": [
+        [
+          "K'Sante",
+          "Leona",
+          "Dr. Mundo",
+          "Lee Sin",
+          "Wukong",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Miss Fortune",
+          null,
+          null,
+          null,
+          "Alune",
+          "Janna",
+          "Xayah"
+        ]
+      ],
+      "compIds": [
+        "431032"
+      ]
+    },
+    {
+      "name": "PentaKayle",
+      "source": "TFT Academy",
+      "units": [
+        "Yorick",
+        "Locke",
+        "Swain",
+        "Olaf",
+        "Mordekaiser",
+        "Viego",
+        "Kayle",
+        "Karthus"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          "Yorick",
+          "Locke",
+          null,
+          "Swain",
+          "Olaf"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Mordekaiser",
+          "Viego",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Kayle",
+          null,
+          "Karthus",
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431020"
+      ]
+    },
+    {
+      "name": "Heartsteel Aphelios",
+      "source": "TFT Academy",
+      "units": [
+        "Leona",
+        "K'Sante",
+        "Sett",
+        "Ezreal",
+        "Kayn",
+        "Alune",
+        "Yone",
+        "Aphelios"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Leona",
+          "K'Sante",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Sett",
+          "Ezreal",
+          "Kayn",
+          "Alune",
+          null,
+          "Yone",
+          "Aphelios"
+        ]
+      ],
+      "compIds": [
+        "431049"
+      ]
+    },
+    {
+      "name": "Beach Beats",
+      "source": "TFT Academy",
+      "units": [
+        "Zac",
+        "Illaoi",
+        "Graves",
+        "Pyke",
+        "Taric",
+        "Renekton",
+        "Taliyah",
+        "Yuumi",
+        "Zoe"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Zac",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Illaoi",
+          null,
+          null
+        ],
+        [
+          "Graves",
+          null,
+          "Pyke",
+          "Taric",
+          "Renekton",
+          null,
+          null
+        ],
+        [
+          "Taliyah",
+          "Yuumi",
+          null,
+          null,
+          null,
+          null,
+          "Zoe"
+        ]
+      ],
+      "compIds": [
+        "431006"
+      ]
+    },
+    {
+      "name": "True Damage Cashout",
+      "source": "TFT Academy",
+      "units": [
+        "Yasuo",
+        "Yorick",
+        "Yone",
+        "Pyke",
+        "Akali",
+        "Ekko",
+        "Kennen",
+        "Qiyana"
+      ],
+      "hexes": [
+        [
+          "Yasuo",
+          "Yorick",
+          "Yone",
+          "Pyke",
+          "Akali",
+          "Ekko",
+          "Kennen"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Qiyana"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Classic Rock",
+      "source": "TFT Academy",
+      "units": [
+        "Thresh",
+        "Swain",
+        "Vladimir",
+        "Varus",
+        "Samira",
+        "Pyke",
+        "Vayne",
+        "Jhin"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Thresh",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Swain",
+          null,
+          "Vladimir",
+          null,
+          null
+        ],
+        [
+          "Varus",
+          null,
+          "Samira",
+          "Pyke",
+          null,
+          "Vayne",
+          "Jhin"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "FIRE/STARTER",
+      "source": "TFT Academy",
+      "units": [
+        "Leona",
+        "Gragas",
+        "Lillia",
+        "Garen",
+        "Akali",
+        "Ahri",
+        "Neeko",
+        "Evelynn",
+        "Kai'Sa"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Leona",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Gragas",
+          "Lillia",
+          "Garen",
+          null,
+          null
+        ],
+        [
+          "Akali",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Ahri",
+          "Neeko",
+          null,
+          null,
+          null,
+          "Evelynn",
+          "Kai'Sa"
+        ]
+      ],
+      "compIds": [
+        "431061"
+      ]
+    },
+    {
+      "name": "R&B Arcanist",
+      "source": "TFT Academy",
+      "units": [
+        "Rell",
+        "Dr. Mundo",
+        "Swain",
+        "Nasus",
+        "Annie",
+        "Leona",
+        "Nunu & Willump",
+        "Vladimir",
+        "Mel"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Rell",
+          null,
+          null
+        ],
+        [
+          "Dr. Mundo",
+          "Swain",
+          "Nasus",
+          "Annie",
+          "Leona",
+          null,
+          null
+        ],
+        [
+          "Nunu & Willump",
+          null,
+          null,
+          "Vladimir",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Mel"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Renata Guards",
+      "source": "TFT Academy",
+      "units": [
+        "Nasus",
+        "Garen",
+        "Lillia",
+        "K'Sante",
+        "Leona",
+        "Jax",
+        "Renata Glasc"
+      ],
+      "hexes": [
+        [
+          null,
+          "Nasus",
+          "Garen",
+          "Lillia",
+          "K'Sante",
+          "Leona",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Jax",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Renata Glasc",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Rock Idol",
+      "source": "TFT Academy",
+      "units": [
+        "Yorick",
+        "Swain",
+        "Olaf",
+        "Pyke",
+        "Locke",
+        "Camille",
+        "Vayne",
+        "Twisted Fate",
+        "Varus"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Yorick",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Swain",
+          "Olaf"
+        ],
+        [
+          "Pyke",
+          null,
+          "Locke",
+          "Camille",
+          null,
+          null,
+          null
+        ],
+        [
+          "Vayne",
+          "Twisted Fate",
+          null,
+          null,
+          null,
+          null,
+          "Varus"
+        ]
+      ],
+      "compIds": [
+        "431018"
+      ]
+    },
+    {
+      "name": "Slayer Viego",
+      "source": "TFT Academy",
+      "units": [
+        "Amumu",
+        "Garen",
+        "Yone",
+        "Kayn",
+        "Camille",
+        "Yasuo",
+        "Briar",
+        "Viego"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Amumu",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Garen"
+        ],
+        [
+          "Yone",
+          "Kayn",
+          "Camille",
+          "Yasuo",
+          null,
+          "Briar",
+          "Viego"
+        ]
+      ],
+      "compIds": [
+        "431008",
+        "431045"
+      ]
+    },
+    {
+      "name": "Kaynarina",
+      "source": "TFT Academy",
+      "units": [
+        "Kayn",
+        "Sett",
+        "Katarina",
+        "Nasus",
+        "K'Sante",
+        "Elise",
+        "Briar",
+        "Camille"
+      ],
+      "hexes": [
+        [
+          "Kayn",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Sett",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Katarina",
+          null,
+          null,
+          null,
+          "Nasus",
+          "K'Sante",
+          "Elise"
+        ],
+        [
+          "Briar",
+          null,
+          "Camille",
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Senna Steel",
+      "source": "TFT Academy",
+      "units": [
+        "K'Sante",
+        "Galio",
+        "Sett",
+        "Kennen",
+        "Akali",
+        "Ezreal",
+        "Lucian",
+        "Senna"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "K'Sante",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Galio",
+          "Sett",
+          "Kennen",
+          null,
+          null,
+          "Akali"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Ezreal",
+          "Lucian",
+          "Senna"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Jazz Jhin",
+      "source": "TFT Academy",
+      "units": [
+        "Thresh",
+        "K'Sante",
+        "Galio",
+        "Nasus",
+        "Vladimir",
+        "Mel",
+        "Lucian",
+        "Jhin"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Thresh",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "K'Sante",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Galio",
+          "Nasus",
+          "Vladimir",
+          null,
+          null,
+          null
+        ],
+        [
+          "Mel",
+          null,
+          null,
+          null,
+          "Lucian",
+          null,
+          "Jhin"
+        ]
+      ],
+      "compIds": [
+        "431004"
+      ]
+    },
+    {
+      "name": "Goth Baddie",
+      "source": "TFT Academy",
+      "units": [
+        "Galio",
+        "Smeech",
+        "Leona",
+        "Vi",
+        "Dr. Mundo",
+        "Jax",
+        "Nunu & Willump",
+        "Bard",
+        "Zeri"
+      ],
+      "hexes": [
+        [
+          null,
+          "Galio",
+          "Smeech",
+          "Leona",
+          "Vi",
+          "Dr. Mundo",
+          null
+        ],
+        [
+          "Jax",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Nunu & Willump"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Bard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zeri"
+        ]
+      ],
+      "compIds": [
+        "431056"
+      ]
+    },
+    {
+      "name": "Swiftstriker Kayle",
+      "source": "TFT Academy",
+      "units": [
+        "Yorick",
+        "Locke",
+        "Swain",
+        "Galio",
+        "Kayle",
+        "Mel",
+        "Bard",
+        "Olaf"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Yorick",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Locke",
+          "Swain",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Galio"
+        ],
+        [
+          "Kayle",
+          "Mel",
+          "Bard",
+          null,
+          null,
+          null,
+          "Olaf"
+        ]
+      ],
+      "compIds": [
+        "431007"
+      ]
+    },
+    {
+      "name": "JAXDD",
+      "source": "TFT Academy",
+      "units": [
+        "Nasus",
+        "K'Sante",
+        "Vi",
+        "Lillia",
+        "Kennen",
+        "Jax",
+        "Leona",
+        "Seraphine"
+      ],
+      "hexes": [
+        [
+          null,
+          "Nasus",
+          null,
+          "K'Sante",
+          "Vi",
+          "Lillia",
+          "Kennen"
+        ],
+        [
+          "Jax",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Leona",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Seraphine",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431005"
+      ]
+    },
+    {
+      "name": "He's Electric Kennen",
+      "source": "TFT Academy",
+      "units": [
+        "Kennen",
+        "Leona",
+        "Akali",
+        "Jax",
+        "Ekko",
+        "Lillia",
+        "Nasus",
+        "K'Sante"
+      ],
+      "hexes": [
+        [
+          "Kennen",
+          "Leona",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Akali",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Jax",
+          "Ekko",
+          "Lillia",
+          "Nasus"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "K'Sante"
+        ]
+      ],
+      "compIds": [
+        "431005"
+      ]
+    },
+    {
+      "name": "Axe Crescendo Olaf",
+      "source": "TFT Academy",
+      "units": [
+        "Zac",
+        "Yorick",
+        "Braum",
+        "Annie",
+        "Taric",
+        "Karthus",
+        "Olaf"
+      ],
+      "hexes": [
+        [
+          null,
+          "Zac",
+          "Yorick",
+          "Braum",
+          "Annie",
+          "Taric",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Karthus",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Olaf"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Bite Marks Elise",
+      "source": "TFT Academy",
+      "units": [
+        "Swain",
+        "Shyvana",
+        "Elise",
+        "Annie",
+        "Gwen",
+        "Aurora",
+        "Tibbers",
+        "Jinx"
+      ],
+      "hexes": [
+        [
+          "Swain",
+          null,
+          null,
+          null,
+          null,
+          "Shyvana",
+          "Elise"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Annie",
+          "Gwen",
+          "Aurora"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Tibbers",
+          "Jinx"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431025",
+        "431023"
+      ]
+    },
+    {
+      "name": "Punch Line Sett",
+      "source": "TFT Academy",
+      "units": [
+        "K'Sante",
+        "Kayn",
+        "Yone",
+        "Leona",
+        "Alune",
+        "Ezreal",
+        "Aphelios",
+        "Sett"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          "K'Sante",
+          "Kayn",
+          "Yone",
+          "Leona",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Alune",
+          null,
+          null,
+          null,
+          "Ezreal",
+          "Aphelios",
+          "Sett"
+        ]
+      ],
+      "compIds": [
+        "431049"
+      ]
+    },
+    {
+      "name": "Dancin N Prancin Lillia",
+      "source": "TFT Academy",
+      "units": [
+        "Lillia",
+        "Gragas",
+        "Ekko",
+        "Leona",
+        "Evelynn",
+        "Neeko",
+        "Seraphine",
+        "Ahri"
+      ],
+      "hexes": [
+        [
+          "Lillia",
+          "Gragas",
+          "Ekko",
+          "Leona",
+          null,
+          null,
+          "Evelynn"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Neeko",
+          "Seraphine",
+          "Ahri",
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431035",
+        "431061"
+      ]
+    },
+    {
+      "name": "Encore Ezreal",
+      "source": "TFT Academy",
+      "units": [
+        "Nasus",
+        "Galio",
+        "Sett",
+        "K'Sante",
+        "Ezreal",
+        "Lucian",
+        "Jhin",
+        "Yuumi"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Nasus",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Galio",
+          "Sett",
+          "K'Sante",
+          null,
+          null
+        ],
+        [
+          "Ezreal",
+          "Lucian",
+          null,
+          null,
+          null,
+          "Jhin",
+          "Yuumi"
+        ]
+      ],
+      "compIds": [
+        "431042"
+      ]
+    },
+    {
+      "name": "Draven Kai'Sa",
+      "source": "TFT Academy",
+      "units": [
+        "Illaoi",
+        "Swain",
+        "Olaf",
+        "Braum",
+        "Vayne",
+        "Kai'Sa",
+        "Draven",
+        "Twisted Fate"
+      ],
+      "hexes": [
+        [
+          null,
+          "Illaoi",
+          "Swain",
+          "Olaf",
+          "Braum",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Vayne",
+          null,
+          null,
+          null,
+          "Kai'Sa",
+          "Draven",
+          "Twisted Fate"
+        ]
+      ],
+      "compIds": [
+        "431022"
+      ]
+    },
+    {
+      "name": "AP Juggs",
+      "source": "TFT Academy",
+      "units": [
+        "Yorick",
+        "Zac",
+        "Braum",
+        "Annie",
+        "Taric",
+        "Taliyah",
+        "Ekko",
+        "Yuumi"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Yorick",
+          "Zac",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Braum",
+          null,
+          "Annie",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Taric",
+          "Taliyah",
+          null,
+          null
+        ],
+        [
+          "Ekko",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Yuumi"
+        ]
+      ],
+      "compIds": [
+        "431053"
+      ]
+    },
+    {
+      "name": "AP Juggs (Kayle)",
+      "source": "TFT Academy",
+      "units": [
+        "Yorick",
+        "Annie",
+        "Braum",
+        "Olaf",
+        "Vi",
+        "Zac",
+        "Jax",
+        "Kayle"
+      ],
+      "hexes": [
+        [
+          "Yorick",
+          "Annie",
+          "Braum",
+          "Olaf",
+          "Vi",
+          "Zac",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Jax"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Kayle"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "100% Chance of Slay",
+      "source": "TFT Academy",
+      "units": [
+        "Evelynn",
+        "Gragas",
+        "Ekko",
+        "Lillia",
+        "Leona",
+        "Akali",
+        "Kai'Sa",
+        "Samira",
+        "Neeko"
+      ],
+      "hexes": [
+        [
+          "Evelynn",
+          null,
+          "Gragas",
+          "Ekko",
+          "Lillia",
+          "Leona",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Akali",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Kai'Sa",
+          "Samira",
+          null,
+          null,
+          null,
+          null,
+          "Neeko"
+        ]
+      ],
+      "compIds": [
+        "431061"
+      ]
+    },
+    {
+      "name": "Beach Spark",
+      "source": "TFT Academy",
+      "units": [
+        "Shyvana",
+        "Zac",
+        "Renekton",
+        "Annie",
+        "Taliyah",
+        "Graves",
+        "Ezreal",
+        "Zoe",
+        "Aurora"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Shyvana",
+          "Zac",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "Renekton",
+          null,
+          "Annie",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Taliyah",
+          "Graves",
+          null
+        ],
+        [
+          "Ezreal",
+          null,
+          null,
+          null,
+          "Zoe",
+          null,
+          "Aurora"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "ReneGraves",
+      "source": "TFT Academy",
+      "units": [
+        "Zac",
+        "Yorick",
+        "Graves",
+        "Vi",
+        "Aurora",
+        "Pyke",
+        "Samira",
+        "Evelynn",
+        "Taric"
+      ],
+      "hexes": [
+        [
+          null,
+          "Zac",
+          "Yorick",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Graves",
+          null,
+          "Vi",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Aurora",
+          "Pyke",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Samira",
+          null,
+          null,
+          null,
+          "Evelynn",
+          null,
+          "Taric"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Ashe Strikers",
+      "source": "TFT Academy",
+      "units": [
+        "Galio",
+        "Renekton",
+        "K'Sante",
+        "Vi",
+        "Jax",
+        "Bard",
+        "Zac",
+        "Ashe"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Galio",
+          "Renekton",
+          null
+        ],
+        [
+          "K'Sante",
+          null,
+          null,
+          null,
+          "Vi",
+          null,
+          "Jax"
+        ],
+        [
+          "Bard",
+          null,
+          null,
+          null,
+          "Zac",
+          "Ashe",
+          null
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Lifeguard on Duty Renekton",
+      "source": "TFT Academy",
+      "units": [
+        "K'Sante",
+        "Galio",
+        "Taric",
+        "Renekton",
+        "Vi",
+        "Ashe",
+        "Jax",
+        "Bard"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "K'Sante",
+          null,
+          null,
+          null
+        ],
+        [
+          "Galio",
+          "Taric",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Renekton",
+          null,
+          "Vi",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Ashe",
+          "Jax",
+          null,
+          null,
+          null,
+          null,
+          "Bard"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Tibbers, I Can't See the Stage Annie",
+      "source": "TFT Academy",
+      "units": [
+        "Shyvana",
+        "Elise",
+        "K'Sante",
+        "Gwen",
+        "Tibbers",
+        "Lux",
+        "Aurora",
+        "Swain",
+        "Annie"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Shyvana",
+          "Elise"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "K'Sante",
+          "Gwen",
+          "Tibbers"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Lux",
+          "Aurora"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Swain",
+          "Annie"
+        ]
+      ],
+      "compIds": [
+        "431023"
+      ]
+    },
+    {
+      "name": "DIEGO",
+      "source": "TFT Academy",
+      "units": [
+        "Braum",
+        "Yorick",
+        "Yone",
+        "Viego",
+        "Gnar",
+        "Kai'Sa",
+        "Draven",
+        "Twisted Fate"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Braum",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Yorick",
+          null,
+          null,
+          null,
+          "Yone",
+          "Viego"
+        ],
+        [
+          "Gnar",
+          "Kai'Sa",
+          null,
+          null,
+          null,
+          "Draven",
+          "Twisted Fate"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Trickshot Juggs",
+      "source": "TFT Academy",
+      "units": [
+        "Olaf",
+        "Braum",
+        "Zac",
+        "Yorick",
+        "Gnar",
+        "Pyke",
+        "Draven",
+        "Vayne",
+        "Twisted Fate"
+      ],
+      "hexes": [
+        [
+          "Olaf",
+          "Braum",
+          null,
+          "Zac",
+          "Yorick",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Gnar",
+          null,
+          "Pyke",
+          null,
+          "Draven",
+          "Vayne",
+          "Twisted Fate"
+        ]
+      ],
+      "compIds": [
+        "431026",
+        "431013"
+      ]
+    },
+    {
+      "name": "Jazz Jinx Yuumi",
+      "source": "TFT Academy",
+      "units": [
+        "Galio",
+        "Annie",
+        "Braum",
+        "Shyvana",
+        "Yuumi",
+        "Mel",
+        "Lucian",
+        "Smeech",
+        "Jinx"
+      ],
+      "hexes": [
+        [
+          null,
+          "Galio",
+          "Annie",
+          "Braum",
+          "Shyvana",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Yuumi",
+          null,
+          "Mel",
+          null,
+          "Lucian",
+          "Smeech",
+          "Jinx"
+        ]
+      ],
+      "compIds": [
+        "431014"
+      ]
+    },
+    {
+      "name": "Karthus Juggs",
+      "source": "TFT Academy",
+      "units": [
+        "Olaf",
+        "Braum",
+        "Zac",
+        "Yorick",
+        "Taric",
+        "Annie",
+        "Seraphine",
+        "Karthus"
+      ],
+      "hexes": [
+        [
+          "Olaf",
+          "Braum",
+          "Zac",
+          "Yorick",
+          "Taric",
+          "Annie",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Seraphine",
+          "Karthus"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Goth Vladdies",
+      "source": "TFT Academy",
+      "units": [
+        "Rell",
+        "Smeech",
+        "Swain",
+        "Galio",
+        "Nasus",
+        "K'Sante",
+        "Vladimir",
+        "Zeri",
+        "Bard"
+      ],
+      "hexes": [
+        [
+          null,
+          "Rell",
+          "Smeech",
+          "Swain",
+          "Galio",
+          "Nasus",
+          "K'Sante"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Vladimir",
+          null,
+          null,
+          null
+        ],
+        [
+          "Zeri",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Bard"
+        ]
+      ],
+      "compIds": []
+    },
+    {
+      "name": "Renegade Reroll",
+      "source": "TFT Academy",
+      "units": [
+        "Qiyana",
+        "Gragas",
+        "Ekko",
+        "Kennen",
+        "Evelynn",
+        "Graves",
+        "Aurora",
+        "Leona"
+      ],
+      "hexes": [
+        [
+          "Qiyana",
+          "Gragas",
+          null,
+          null,
+          null,
+          null,
+          "Ekko"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Kennen"
+        ],
+        [
+          "Evelynn",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Graves",
+          "Aurora",
+          null,
+          null,
+          null,
+          null,
+          "Leona"
+        ]
+      ],
+      "compIds": [
+        "431010"
+      ]
+    },
+    {
+      "name": "Foxtrot Ahri",
+      "source": "TFT Academy",
+      "units": [
+        "Leona",
+        "Smeech",
+        "Swain",
+        "Galio",
+        "Garen",
+        "K'Sante",
+        "Viego",
+        "Ahri",
+        "Mel"
+      ],
+      "hexes": [
+        [
+          null,
+          "Leona",
+          "Smeech",
+          "Swain",
+          "Galio",
+          "Garen",
+          "K'Sante"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Viego",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Ahri",
+          null,
+          "Mel",
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431031"
+      ]
+    },
+    {
+      "name": "Sad Sax",
+      "source": "TFT Academy",
+      "units": [
+        "Amumu",
+        "K'Sante",
+        "Galio",
+        "Swain",
+        "Jax",
+        "Bard",
+        "Mel"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Amumu",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "K'Sante",
+          "Galio",
+          "Swain",
+          "Jax",
+          null,
+          null
+        ],
+        [
+          "Bard",
+          null,
+          "Mel",
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431024"
+      ]
+    },
+    {
+      "name": "Backstage Access",
+      "source": "TFT Academy",
+      "units": [
+        "Alistar",
+        "Locke",
+        "Galio",
+        "Swain",
+        "Mel",
+        "Aurora",
+        "Pyke",
+        "Bard"
+      ],
+      "hexes": [
+        [
+          null,
+          "Alistar",
+          "Locke",
+          "Galio",
+          "Swain",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Mel",
+          null,
+          "Aurora",
+          "Pyke",
+          "Bard",
+          null
+        ]
+      ],
+      "compIds": [
+        "431034"
+      ]
+    },
+    {
+      "name": "Ahri Alune",
+      "source": "TFT Academy",
+      "units": [
+        "Garen",
+        "Leona",
+        "K'Sante",
+        "Viego",
+        "Yone",
+        "Alune",
+        "Malzahar",
+        "Ahri"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Garen",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Leona",
+          null
+        ],
+        [
+          null,
+          "K'Sante",
+          "Viego",
+          "Yone",
+          "Alune",
+          "Malzahar",
+          "Ahri"
+        ]
+      ],
+      "compIds": [
+        "431009"
+      ]
+    },
+    {
+      "name": "Ahri Yuumi",
+      "source": "TFT Academy",
+      "units": [
+        "Garen",
+        "Leona",
+        "Illaoi",
+        "Lucian",
+        "Galio",
+        "K'Sante",
+        "Smeech",
+        "Yuumi",
+        "Ahri"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Garen",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Leona"
+        ],
+        [
+          "Illaoi",
+          "Lucian",
+          "Galio",
+          "K'Sante",
+          "Smeech",
+          "Yuumi",
+          "Ahri"
+        ]
+      ],
+      "compIds": [
+        "431011"
+      ]
+    },
+    {
+      "name": "Jazz Vayne",
+      "source": "TFT Academy",
+      "units": [
+        "Swain",
+        "Galio",
+        "Yone",
+        "Smeech",
+        "Rell",
+        "Vladimir",
+        "Pyke",
+        "Samira",
+        "Vayne"
+      ],
+      "hexes": [
+        [
+          "Swain",
+          null,
+          "Galio",
+          "Yone",
+          "Smeech",
+          "Rell",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Vladimir",
+          null,
+          "Pyke"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Samira",
+          "Vayne"
+        ]
+      ],
+      "compIds": [
+        "431046"
+      ]
+    },
+    {
+      "name": "Sona Max Cap",
+      "source": "TFT Academy",
+      "units": [
+        "K'Sante",
+        "Garen",
+        "Galio",
+        "Dr. Mundo",
+        "Smeech",
+        "Swain",
+        "Leona",
+        "Rakan",
+        "Mel",
+        "Sona"
+      ],
+      "hexes": [
+        [
+          "K'Sante",
+          "Garen",
+          "Galio",
+          "Dr. Mundo",
+          "Smeech",
+          "Swain",
+          "Leona"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Rakan",
+          null,
+          "Rakan",
+          null,
+          "Rakan",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Mel",
+          null,
+          "Sona"
+        ]
+      ],
+      "compIds": [
+        "431031"
+      ]
+    },
+    {
+      "name": "Vayne Graves",
+      "source": "TFT Academy",
+      "units": [
+        "Yorick",
+        "Zac",
+        "Olaf",
+        "Taric",
+        "Pyke",
+        "Graves",
+        "Gnar",
+        "Vayne"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Yorick",
+          "Zac",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Olaf",
+          null,
+          "Taric",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Pyke",
+          "Graves",
+          null
+        ],
+        [
+          "Gnar",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Vayne"
+        ]
+      ],
+      "compIds": [
+        "431013",
+        "431026"
+      ]
+    },
+    {
+      "name": "Lulu Annie",
+      "source": "TFT Academy",
+      "units": [
+        "Annie",
+        "Taric",
+        "Syndra",
+        "Ashe",
+        "Lulu",
+        "Ziggs"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Annie",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Taric",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Syndra",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Ashe",
+          "Lulu",
+          null,
+          null,
+          null,
+          null,
+          "Ziggs"
+        ]
+      ],
+      "compIds": [
+        "431000"
+      ]
+    },
+    {
+      "name": "Swiftstriker Graves",
+      "source": "TFT Academy",
+      "units": [
+        "Zac",
+        "Locke",
+        "Yorick",
+        "Olaf",
+        "Pyke",
+        "Graves",
+        "Taric",
+        "Kayle"
+      ],
+      "hexes": [
+        [
+          null,
+          "Zac",
+          "Locke",
+          null,
+          null,
+          "Yorick",
+          "Olaf"
+        ],
+        [
+          "Pyke",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "Graves",
+          "Taric",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Kayle",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "compIds": [
+        "431013"
+      ]
+    },
+    {
+      "name": "Sad Senna",
+      "source": "TFT Academy",
+      "units": [
+        "Amumu",
+        "Yasuo",
+        "Ekko",
+        "Kennen",
+        "Yone",
+        "Akali",
+        "Xayah",
+        "Senna"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Amumu",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Yasuo",
+          null
+        ],
+        [
+          "Ekko",
+          "Kennen",
+          "Yone",
+          null,
+          "Akali",
+          "Xayah",
+          "Senna"
+        ]
+      ],
+      "compIds": [
+        "431015",
+        "431059"
+      ]
+    },
+    {
+      "name": "Xayah Flex",
+      "source": "TFT Academy",
+      "units": [
+        "Wukong",
+        "Illaoi",
+        "Galio",
+        "Rell",
+        "Xayah",
+        "Lucian",
+        "Yuumi",
+        "Smeech",
+        "Yone"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          "Wukong",
+          "Illaoi",
+          "Galio",
+          "Rell",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Xayah",
+          "Lucian",
+          null,
+          "Yuumi",
+          null,
+          "Smeech",
+          "Yone"
+        ]
+      ],
+      "compIds": [
+        "431044"
+      ]
+    },
+    {
+      "name": "Chordekaiser ",
+      "source": "TFT Academy",
+      "units": [
+        "Garen",
+        "Yorick",
+        "Viego",
+        "Olaf",
+        "Mordekaiser",
+        "Nidalee",
+        "Karthus",
+        "Mel"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          "Garen",
+          "Yorick",
+          "Viego",
+          null,
+          "Olaf"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Mordekaiser",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Nidalee",
+          null,
+          null,
+          "Karthus",
+          null,
+          null,
+          "Mel"
+        ]
+      ],
+      "compIds": [
+        "431001"
+      ]
+    },
+    {
+      "name": "Dig On This Jazz",
+      "source": "TFT Academy",
+      "units": [
+        "Galio",
+        "Swain",
+        "Bard",
+        "Lucian",
+        "Ezreal",
+        "Tristana",
+        "Ziggs"
+      ],
+      "hexes": [
+        [
+          null,
+          null,
+          null,
+          "Galio",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Swain",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Bard",
+          "Lucian",
+          null,
+          "Ezreal",
+          null,
+          "Tristana",
+          "Ziggs"
+        ]
+      ],
+      "compIds": [
+        "431067"
+      ]
+    },
+    {
+      "name": "Max Cap Aphelios",
+      "source": "TFT Academy",
+      "units": [
+        "Leona",
+        "Rell",
+        "Dr. Mundo",
+        "K'Sante",
+        "Garen",
+        "Alune",
+        "Nidalee",
+        "Twisted Fate",
+        "Aphelios"
+      ],
+      "hexes": [
+        [
+          null,
+          "Leona",
+          "Rell",
+          "Dr. Mundo",
+          "K'Sante",
+          "Garen",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Alune",
+          null,
+          null,
+          null,
+          "Nidalee",
+          "Twisted Fate",
+          "Aphelios"
+        ]
+      ],
+      "compIds": [
+        "431055",
+        "431062"
+      ]
+    }
+  ]
+}
