@@ -10,6 +10,7 @@
     "start": "electron .",
     "refresh": "node scripts/refresh.js",
     "test": "node --test",
+    "icon": "electron scripts/build-icon.js",
     "build:win": "electron-builder --win --publish never"
   },
   "devDependencies": {
@@ -27,6 +28,8 @@
       "src/**/*",
       "data/**/*",
       "scripts/screen-worker.ps1",
+      "build/icon.ico",
+      "build/icon.png",
       "package.json"
     ],
     "asarUnpack": [
@@ -34,7 +37,6 @@
     ],
     "win": {
       "icon": "build/icon.ico",
-      "signAndEditExecutable": false,
       "target": [
         {
           "target": "nsis",
@@ -53,7 +55,9 @@
     "nsis": {
       "artifactName": "TFT-Overlay-Setup.${ext}",
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
     }
   }
 }

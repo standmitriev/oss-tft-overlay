@@ -56,23 +56,72 @@ let augmentWatch;
 let refreshTimer;
 let watchTimer;
 let patchTimer;
+let startWithWindows = false;
 
-function pngIcon() {
-  const size = 32;
-  const buf = Buffer.alloc(size * size * 4);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const i = (y * size + x) * 4;
-      const dx = x - 15.5;
-      const dy = y - 15.5;
-      const inCircle = dx * dx + dy * dy < 13 * 13;
-      buf[i] = inCircle ? 232 : 18;
-      buf[i + 1] = inCircle ? 184 : 16;
-      buf[i + 2] = inCircle ? 74 : 22;
-      buf[i + 3] = 255;
+const ICON_PATH = path.join(
+  __dirname,
+  "..",
+  "build",
+  process.platform === "win32" ? "icon.ico" : "icon.png"
+);
+const LOGIN_ITEM_NAME = "TFT Overlay";
+const AUTOSTART_ARG = "--autostart";
+const launchedAtLogin = process.argv.includes(AUTOSTART_ARG);
+
+function appIcon() {
+  return nativeImage.createFromPath(ICON_PATH);
+}
+
+// In dev (`electron .`) process.execPath is the bare electron.exe, which would
+// open the Electron default app at login, so only the packaged app registers.
+function autostartAvailable() {
+  return app.isPackaged && process.platform === "win32";
+}
+
+function ownLaunchItems() {
+  return (app.getLoginItemSettings().launchItems || []).filter(
+    (item) => item.scope === "user"
+  );
+}
+
+function syncLoginItem({ force = false } = {}) {
+  if (!autostartAvailable()) return;
+  const items = ownLaunchItems();
+  // v1.0.0 registered this exe under Electron's default AppUserModelId name.
+  for (const item of items) {
+    if (item.name !== LOGIN_ITEM_NAME) {
+      app.setLoginItemSettings({ openAtLogin: false, name: item.name });
     }
   }
-  return nativeImage.createFromBitmap(buf, { width: size, height: size });
+  const current = items.find((item) => item.name === LOGIN_ITEM_NAME);
+  if (startWithWindows && current && !current.enabled && !force) {
+    // Disabled in Task Manager or Windows Settings: treat that as the toggle turned off.
+    startWithWindows = false;
+    saveSettings();
+  }
+  if (!startWithWindows) {
+    if (current) app.setLoginItemSettings({ openAtLogin: false, name: LOGIN_ITEM_NAME });
+    return;
+  }
+  const upToDate =
+    current &&
+    current.enabled &&
+    (current.args || []).length === 1 &&
+    current.args[0] === AUTOSTART_ARG;
+  if (upToDate) return;
+  app.setLoginItemSettings({
+    openAtLogin: true,
+    name: LOGIN_ITEM_NAME,
+    path: process.execPath,
+    args: [AUTOSTART_ARG],
+  });
+}
+
+function setStartWithWindows(value) {
+  startWithWindows = Boolean(value) && autostartAvailable();
+  saveSettings();
+  syncLoginItem({ force: true });
+  if (tray) tray.setContextMenu(trayMenu());
 }
 
 async function queryTftWindow() {
@@ -428,6 +477,7 @@ function createWindow() {
     y: display.y + 12,
     width,
     height,
+    icon: ICON_PATH,
     frame: false,
     transparent: true,
     alwaysOnTop: true,
@@ -451,7 +501,8 @@ function createWindow() {
   });
   win.once("ready-to-show", () => {
     placeWindow();
-    win.showInactive();
+    // At login, stay in the tray until TFT starts; tickTft shows the overlay then.
+    if (!launchedAtLogin) win.showInactive();
   });
   placeWindow();
 }
@@ -475,6 +526,7 @@ function createSearchWindow() {
   searchWin = new BrowserWindow({
     width: 720,
     height: 860,
+    icon: ICON_PATH,
     frame: false,
     transparent: true,
     alwaysOnTop: true,
@@ -597,14 +649,7 @@ function trayMenu() {
   return Menu.buildFromTemplate([
     {
       label: "Show overlay",
-      click: () => {
-        overlaysHidden = false;
-        shopDismissed = false;
-        lobbyDismissed = false;
-        if (win) win.showInactive();
-        placeWindow();
-        syncHudWindows();
-      },
+      click: showOverlays,
     },
     { label: "Refresh meta", click: () => doRefresh("tray") },
     {
@@ -620,36 +665,43 @@ function trayMenu() {
       click: (item) => setSeeThrough(item.checked),
     },
     {
-      label: "Start with Windows",
+      label: autostartAvailable() ? "Start with Windows" : "Start with Windows (installed app only)",
       type: "checkbox",
-      checked: app.getLoginItemSettings().openAtLogin,
-      click: (item) => {
-        app.setLoginItemSettings({ openAtLogin: item.checked });
-      },
+      checked: startWithWindows,
+      enabled: autostartAvailable(),
+      click: (item) => setStartWithWindows(item.checked),
     },
     { type: "separator" },
     { label: "Quit", click: () => app.quit() },
   ]);
 }
 
+function showOverlays() {
+  overlaysHidden = false;
+  shopDismissed = false;
+  lobbyDismissed = false;
+  if (win) win.showInactive();
+  placeWindow();
+  syncHudWindows();
+}
+
+function hideOverlays() {
+  overlaysHidden = true;
+  if (win) win.hide();
+  if (badgeWin) badgeWin.hide();
+  if (searchWin) searchWin.hide();
+}
+
+function toggleOverlays() {
+  if (overlaysHidden || !win || !win.isVisible()) showOverlays();
+  else hideOverlays();
+}
+
 function createTray() {
-  tray = new Tray(pngIcon());
+  tray = new Tray(appIcon());
   tray.setToolTip("TFT Overlay");
   tray.setContextMenu(trayMenu());
-  tray.on("click", () => {
-    overlaysHidden = !overlaysHidden;
-    if (overlaysHidden) {
-      if (win) win.hide();
-      if (badgeWin) badgeWin.hide();
-      if (searchWin) searchWin.hide();
-      return;
-    }
-    shopDismissed = false;
-    lobbyDismissed = false;
-    if (win) win.showInactive();
-    placeWindow();
-    syncHudWindows();
-  });
+  tray.on("click", toggleOverlays);
 }
 
 function setClickThrough(value) {
@@ -662,24 +714,45 @@ function setClickThrough(value) {
 }
 
 function loadSettings() {
+  let raw = {};
   try {
-    const raw = JSON.parse(fs.readFileSync(settingsPath(), "utf8"));
-    seeThrough = Boolean(raw.seeThrough);
+    raw = JSON.parse(fs.readFileSync(settingsPath(), "utf8")) || {};
   } catch {
-    seeThrough = false;
+    raw = {};
   }
+  seeThrough = Boolean(raw.seeThrough);
+  if (typeof raw.startWithWindows === "boolean") {
+    startWithWindows = raw.startWithWindows && autostartAvailable();
+  } else {
+    // v1.0.0 registered a login item without saving it; keep that choice once.
+    startWithWindows =
+      autostartAvailable() && ownLaunchItems().some((item) => item.enabled);
+    if (startWithWindows) saveSettings();
+  }
+}
+
+function saveSettings() {
+  fs.writeFileSync(settingsPath(), JSON.stringify({ seeThrough, startWithWindows }, null, 2));
 }
 
 function setSeeThrough(value) {
   seeThrough = Boolean(value);
-  fs.writeFileSync(settingsPath(), JSON.stringify({ seeThrough }, null, 2));
+  saveSettings();
   if (tray) tray.setContextMenu(trayMenu());
   sendState();
 }
 
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on("second-instance", showOverlays);
+}
+
 app.whenReady().then(async () => {
+  if (!app.hasSingleInstanceLock()) return;
   ensureUserDataSeeded();
   loadSettings();
+  syncLoginItem();
   scanWorker = new ScreenWorker(screenWorkerPath(), { name: "scan" });
   augmentWorker = new ScreenWorker(screenWorkerPath(), { name: "augment" });
   scanWorker.start();
@@ -724,10 +797,7 @@ app.whenReady().then(async () => {
       closeSearchWindow();
       return;
     }
-    overlaysHidden = true;
-    if (win) win.hide();
-    if (badgeWin) badgeWin.hide();
-    if (searchWin) searchWin.hide();
+    hideOverlays();
   });
   ipcMain.handle("search:open", () => {
     if (!searchWin || searchWin.isDestroyed()) return;
@@ -752,18 +822,7 @@ app.whenReady().then(async () => {
 
   globalShortcut.register("CommandOrControl+Shift+T", () => {
     if (pinWin && pinWin.isVisible()) pinWin.hide();
-    overlaysHidden = !overlaysHidden;
-    if (overlaysHidden) {
-      if (win) win.hide();
-      if (badgeWin) badgeWin.hide();
-      if (searchWin) searchWin.hide();
-      return;
-    }
-    shopDismissed = false;
-    lobbyDismissed = false;
-    if (win) win.showInactive();
-    placeWindow();
-    syncHudWindows();
+    toggleOverlays();
   });
   globalShortcut.register("CommandOrControl+Shift+Y", () => {
     setClickThrough(!clickThrough);
