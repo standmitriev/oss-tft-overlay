@@ -31,6 +31,8 @@ npm run refresh
 
 Windows installers are built on version tags (`v*`) by [GitHub Actions](.github/workflows/release.yml).
 
+The app icon is drawn in `build/icon.svg` (with `build/icon-small.svg` for 16 to 24 px). After editing either file, run `npm run icon` to regenerate `build/icon.ico` and `build/icon.png`.
+
 ## Shortcuts
 
 | Keys | Action |
@@ -41,6 +43,12 @@ Windows installers are built on version tags (`v*`) by [GitHub Actions](.github/
 | `Esc` | Close the Search comps window |
 
 The tray icon has the same controls: click it to hide or show the overlay, or right-click for Show overlay, Refresh meta, Click-through, See-through, Start with Windows, and Quit.
+
+### Start with Windows
+
+Right-click the tray icon and check **Start with Windows** to launch the overlay when you sign in. It is off by default and remembered between launches. At sign-in the overlay starts quietly in the tray without taking focus, then docks into the game once TFT is running. Click the tray icon to show it sooner. Uncheck the option, or disable **TFT Overlay** in Task Manager's Startup apps, to turn it off. Uninstalling removes the entry too.
+
+The option works in the installed app and the portable zip. When running from source (`npm start`) it is greyed out, so the bare Electron binary is never registered.
 
 ## Using it in a match
 
