@@ -461,6 +461,8 @@ body.search-mode .icon { width: 36px; height: 36px; }
   font-size: 11px;
 }
 .trait-pill .icon { width: 16px; height: 16px; border: 0; }
+.trait-pill .trait-next { color: var(--muted); }
+.trait-pill.inactive { opacity: 0.5; }
 
 body.hud-mode .search-row,
 body.hud-mode .foot,

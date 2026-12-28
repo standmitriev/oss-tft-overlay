@@ -125,9 +125,122 @@ function prettyPatch(meta) {
   return "19.2";
 }
 
-function traitCount(token) {
+// MetaTFT's traits_string suffix is the active breakpoint tier, not a unit count
+// (three Heartsteel units is "DA_Heartsteel19_2").
+function traitTier(token) {
   const match = String(token).match(/_(\d+)$/);
   return match ? Number(match[1]) : 1;
+}
+
+// Null when unit counts cannot place the trait: K/DA breakpoints are total star
+// levels ("(3★) POP/STARS"), and some traits only ship placeholder effects.
+function traitBreakpoints(catalog, apiName) {
+  const info = catalog.traits?.[apiName];
+  if (!info) return null;
+  const effects = info.effects || [];
+  if (effects.some((effect) => /★/.test(effect.desc || ""))) return null;
+  const mins = effects.map((effect) => Number(effect.minUnits)).filter((min) => min > 0);
+  if (mins.length) return [...new Set(mins)].sort((a, b) => a - b);
+  return (info.units || []).length <= 1 ? [1] : null;
+}
+
+function catalogUnit(catalog, ref) {
+  if (!ref) return null;
+  return (
+    catalog.units?.[ref] ||
+    Object.values(catalog.units || {}).find((unit) => unit.name === ref) ||
+    null
+  );
+}
+
+// Emblem apiNames mostly follow the trait (DA_Heartsteel19_Emblem), but not all
+// (the Prodigy Emblem is TFT_Emblem_CHANGEME), so fall back to the display name.
+function emblemTraitApiName(catalog, ref) {
+  const name = typeof ref === "string" ? ref : ref?.apiName || ref?.name;
+  const item =
+    catalog.items?.[name] || Object.values(catalog.items || {}).find((entry) => entry.name === name);
+  if (!item || !(item.tags || []).includes("Emblem")) return null;
+  const byApi = item.apiName.replace(/_Emblem$/, "");
+  if (catalog.traits?.[byApi]) return byApi;
+  const traitName = item.name.replace(/\s*Emblem$/i, "").toLowerCase();
+  return Object.values(catalog.traits || {}).find((trait) => trait.name.toLowerCase() === traitName)?.apiName || null;
+}
+
+// A trait counts each distinct champion once, plus emblems on champions that lack it.
+function traitSources(comp, catalog) {
+  const counts = {};
+  const emblems = {};
+  const holders = new Map();
+  for (const unit of comp.units || []) {
+    const info = catalogUnit(catalog, unit.apiName) || catalogUnit(catalog, unit.name);
+    if (!info || holders.has(info.apiName)) continue;
+    holders.set(info.apiName, new Set(info.traitApiNames || []));
+    for (const apiName of info.traitApiNames || []) counts[apiName] = (counts[apiName] || 0) + 1;
+  }
+  for (const build of comp.items || []) {
+    const info = catalogUnit(catalog, build.unitApiName) || catalogUnit(catalog, build.unit);
+    const traits = info && holders.get(info.apiName);
+    if (!traits) continue;
+    for (const item of build.items || []) {
+      const apiName = emblemTraitApiName(catalog, item);
+      if (!apiName || traits.has(apiName)) continue;
+      traits.add(apiName);
+      counts[apiName] = (counts[apiName] || 0) + 1;
+      emblems[apiName] = (emblems[apiName] || 0) + 1;
+    }
+  }
+  return { counts, emblems };
+}
+
+// `listed` is the comp's existing entry for the trait; MetaTFT lists only active traits.
+function traitEntry(catalog, apiName, count, emblems, listed) {
+  const info = traitInfo(catalog, apiName);
+  const breakpoints = traitBreakpoints(catalog, apiName);
+  const base = { apiName, name: info.name, icon: info.icon, count, emblems, breakpoints };
+  if (!breakpoints) {
+    return {
+      ...base,
+      tier: listed ? listed.tier ?? null : 0,
+      breakpoint: null,
+      next: null,
+      active: listed ? listed.active ?? true : false,
+    };
+  }
+  const reached = breakpoints.filter((min) => count >= min);
+  return {
+    ...base,
+    tier: reached.length,
+    breakpoint: reached.length ? reached[reached.length - 1] : 0,
+    next: breakpoints.find((min) => count < min) || null,
+    active: reached.length > 0,
+  };
+}
+
+// Counts come from the comp's units and emblems, not from MetaTFT's traits_string,
+// whose suffix is a breakpoint tier. Listed traits no unit carries (Superstar) keep
+// the values they came with.
+function withUnitTraitCounts(comp, catalog) {
+  if (!catalog?.units) return comp;
+  const { counts, emblems } = traitSources(comp, catalog);
+  const listed = new Map((comp.traits || []).map((trait) => [trait.apiName, trait]));
+  const traits = Object.entries(counts).map(([apiName, count]) =>
+    traitEntry(catalog, apiName, count, emblems[apiName] || 0, listed.get(apiName))
+  );
+  for (const trait of comp.traits || []) {
+    if (!counts[trait.apiName]) traits.push({ ...trait, active: trait.active ?? true });
+  }
+  traits.sort(
+    (a, b) =>
+      Number(b.active) - Number(a.active) ||
+      b.count - a.count ||
+      String(a.name).localeCompare(String(b.name))
+  );
+  return { ...comp, traits };
+}
+
+function withMetaTraitCounts(meta, catalog) {
+  if (!meta || !catalog?.units || !Array.isArray(meta.comps)) return meta;
+  return { ...meta, comps: meta.comps.map((comp) => withUnitTraitCounts(comp, catalog)) };
 }
 
 function traitApiName(token) {
@@ -386,7 +499,8 @@ function normalizeComps(compsPayload, statsPayload, catalog, totalGames) {
         return {
           apiName,
           name: info.name,
-          count: traitCount(token),
+          tier: traitTier(token),
+          count: traitTier(token),
           icon: info.icon,
         };
       });
@@ -418,7 +532,7 @@ function normalizeComps(compsPayload, statsPayload, catalog, totalGames) {
       .filter(Boolean)
       .slice(0, 3);
 
-    comps.push({
+    comps.push(withUnitTraitCounts({
       id: String(cluster.Cluster),
       name: compName(cluster, catalog),
       tier: tierFromAvg(avgPlace),
@@ -434,7 +548,7 @@ function normalizeComps(compsPayload, statsPayload, catalog, totalGames) {
         .slice(0, 2)
         .map((apiName) => unitInfo(catalog, apiName).name),
       items,
-    });
+    }, catalog));
   }
 
   const order = { "S+": 0, S: 1, A: 2, B: 3, C: 4 };
@@ -490,9 +604,10 @@ async function readLivePatch() {
 
 function loadCached() {
   ensureUserDataSeeded();
+  const catalog = readJson(catalogPath());
   return {
-    meta: readJson(metaPath()),
-    catalog: readJson(catalogPath()),
+    meta: withMetaTraitCounts(readJson(metaPath()), catalog),
+    catalog,
     guides: readJson(guidesPath())?.guides || [],
   };
 }
@@ -520,4 +635,6 @@ module.exports = {
   isStale,
   readJson,
   readLivePatch,
+  normalizeComps,
+  withMetaTraitCounts,
 };

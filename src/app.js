@@ -131,7 +131,7 @@ function compHaystack(comp) {
     comp.style,
     ...aliasNames(comp),
     ...(comp.units || []).map((unit) => unit.name),
-    ...(comp.traits || []).map((trait) => trait.name),
+    ...activeTraits(comp).map((trait) => trait.name),
   ].join(" ");
 }
 
@@ -509,6 +509,22 @@ function itemBuildHtml(build) {
     </div>`;
 }
 
+function activeTraits(comp) {
+  return (comp.traits || []).filter((trait) => trait.active !== false);
+}
+
+function traitPillHtml(trait) {
+  const title = [
+    trait.breakpoints?.length ? `Breakpoints ${trait.breakpoints.join(" / ")}` : "",
+    trait.emblems ? `Includes ${trait.emblems} emblem${trait.emblems > 1 ? "s" : ""} from the item builds` : "",
+  ]
+    .filter(Boolean)
+    .join(". ");
+  return `<span class="trait-pill ${trait.active === false ? "inactive" : ""}" title="${title}">${img(trait.icon, "icon", trait.name)} ${
+    trait.name
+  } ${trait.count}${trait.next ? `<span class="trait-next">/${trait.next}</span>` : ""}</span>`;
+}
+
 function compDetailHtml(comp) {
   if (!comp) return `<div class="empty">Select a comp to see items, traits, and augments.</div>`;
   const pinned = state.pinnedId === comp.id;
@@ -550,9 +566,7 @@ function compDetailHtml(comp) {
     <div class="card">
       <strong>Traits</strong>
       <div class="trait-row">
-        ${(comp.traits || [])
-          .map((trait) => `<span class="trait-pill">${img(trait.icon, "icon", trait.name)} ${trait.name} ${trait.count}</span>`)
-          .join("")}
+        ${(comp.traits || []).map(traitPillHtml).join("")}
       </div>
     </div>
     <div class="card">
@@ -709,7 +723,7 @@ function compsHtml(list) {
             <span>Win ${pct(comp.winRate)}</span>
             <span>Play ${pct(comp.playRate)}</span>
           </div>
-          <div class="traits-line">${(comp.traits || []).map((trait) => `${trait.name} ${trait.count}`).join(" · ")}</div>
+          <div class="traits-line">${activeTraits(comp).map((trait) => `${trait.name} ${trait.count}`).join(" · ")}</div>
           ${
             open
               ? `<div class="detail">
