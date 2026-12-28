@@ -38,6 +38,7 @@ function augmentFit(augment, comp, catalog) {
     }
   }
   for (const trait of comp.traits || []) {
+    if (trait.active === false) continue;
     if (augmentWordHit(text, trait.name)) {
       score += 14;
       reasons.push(trait.name);
